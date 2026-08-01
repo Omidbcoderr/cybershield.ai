@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberShield AI · Contact</title>
+  <!-- Font Awesome for icons (consistent with main site) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: #0b0e1a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+    }
+
+    /* main card – glassmorphic, dark theme */
+    .contact-card {
+      max-width: 700px;
+      width: 100%;
+      background: rgba(18, 24, 40, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(0, 255, 255, 0.15);
+      border-radius: 2.5rem;
+      padding: 2.8rem 2.5rem;
+      box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 255, 255, 0.05) inset;
+      transition: all 0.2s ease;
+    }
+
+    /* header with logo / brand */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2.2rem;
+      border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+      padding-bottom: 1.2rem;
+    }
+
+    .brand i {
+      font-size: 2.2rem;
+      color: #00e5ff;
+      filter: drop-shadow(0 0 6px #00e5ff55);
+    }
+
+    .brand h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #e0f2fe, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand span {
+      font-size: 0.9rem;
+      color: #8a9bb5;
+      margin-left: auto;
+      background: rgba(0, 255, 255, 0.06);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      border: 1px solid rgba(0, 255, 255, 0.08);
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+
+    /* contact block */
+    .contact-info {
+      background: rgba(0, 30, 50, 0.3);
+      border-radius: 2rem;
+      padding: 2rem 1.8rem;
+      border: 1px solid rgba(0, 255, 255, 0.08);
+      margin-bottom: 2rem;
+      transition: 0.2s;
+    }
+
+    .contact-info:hover {
+      border-color: rgba(0, 255, 255, 0.25);
+      box-shadow: 0 0 20px rgba(0, 200, 255, 0.03);
+    }
+
+    .label-icon {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .label-icon i {
+      color: #00e5ff;
+      font-size: 1.4rem;
+      width: 2rem;
+      text-align: center;
+    }
+
+    .label-icon h3 {
+      color: #b6c8e5;
+      font-weight: 400;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    .email-address {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding-left: 2.8rem;
+    }
+
+    .email-address a {
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: #e0f2fe;
+      text-decoration: none;
+      background: rgba(0, 200, 255, 0.03);
+      padding: 0.3rem 1.2rem 0.3rem 0.8rem;
+      border-radius: 60px;
+      border: 1px solid rgba(0, 255, 255, 0.1);
+      transition: 0.2s;
+      word-break: break-all;
+      letter-spacing: -0.3px;
+    }
+
+    .email-address a:hover {
+      background: rgba(0, 200, 255, 0.08);
+      border-color: #00e5ff;
+      color: #ffffff;
+      box-shadow: 0 0 18px #00e5ff15;
+    }
+
+    .email-address i {
+      color: #00e5ff;
+      font-size: 1.3rem;
+      opacity: 0.9;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      color: #a0b8d9;
+      padding: 0.4rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 0.25rem;
+    }
+
+    .copy-btn:hover {
+      background: rgba(0, 255, 255, 0.08);
+      border-color: #00e5ff;
+      color: white;
+    }
+
+    /* warning message – exactly as requested */
+    .warning-message {
+      margin-top: 2rem;
+      background: rgba(255, 200, 50, 0.03);
+      border-left: 4px solid #fbbf24;
+      padding: 1.2rem 1.6rem;
+      border-radius: 1.2rem;
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(251, 191, 36, 0.1);
+      border-left-width: 6px;
+      transition: 0.2s;
+    }
+
+    .warning-message i {
+      color: #fbbf24;
+      font-size: 1.2rem;
+      margin-right: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .warning-message p {
+      color: #d4dcec;
+      font-size: 1rem;
+      line-height: 1.6;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .warning-message strong {
+      color: #fcd34d;
+      font-weight: 500;
+    }
+
+    .badge-monitor {
+      display: inline-block;
+      background: rgba(0, 255, 100, 0.08);
+      border: 1px solid rgba(0, 255, 100, 0.15);
+      color: #6fcf97;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+      margin-left: 0.4rem;
+      font-weight: 500;
+    }
+
+    /* footer / back link */
+    .footer-note {
+      margin-top: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-top: 1px solid rgba(0, 255, 255, 0.06);
+      padding-top: 1.8rem;
+    }
+
+    .footer-note a {
+      color: #7b93b5;
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: 0.2s;
+      border: 1px solid transparent;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+    }
+
+    .footer-note a:hover {
+      color: #b6d0f0;
+      border-color: rgba(0, 255, 255, 0.1);
+      background: rgba(0, 255, 255, 0.02);
+    }
+
+    .footer-note .copyright {
+      color: #4d617a;
+      font-size: 0.8rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* small responsive */
+    @media (max-width: 550px) {
+      .contact-card {
+        padding: 1.8rem 1.2rem;
+        border-radius: 1.8rem;
+      }
+      .brand h1 {
+        font-size: 1.4rem;
+      }
+      .email-address a {
+        font-size: 1.2rem;
+        padding: 0.2rem 0.8rem;
+      }
+      .email-address {
+        padding-left: 0.5rem;
+      }
+      .label-icon {
+        padding-left: 0.2rem;
+      }
+      .warning-message p {
+        flex-wrap: wrap;
+      }
+    }
+
+    /* glitch / scanline effect (optional) */
+    .scanline {
+      position: relative;
+      overflow: hidden;
+    }
+    .scanline::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(0deg, rgba(0,255,255,0.01) 0px, rgba(0,255,255,0.01) 2px, transparent 2px, transparent 8px);
+      pointer-events: none;
+    }
+
+    /* utility */
+    .flex-center {
+      display: flex;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="contact-card scanline">
+    <!-- brand header -->
+    <div class="brand">
+      <i class="fas fa-shield-halved"></i>
+      <h1>CyberShield AI</h1>
+      <span><i class="fas fa-circle" style="color: #4ade80; font-size: 0.45rem; margin-right: 5px;"></i> secure</span>
+    </div>
+
+    <!-- main contact block -->
+    <div class="contact-info">
+      <div class="label-icon">
+        <i class="fas fa-envelope"></i>
+        <h3>Direct contact</h3>
+      </div>
+      <div class="email-address">
+        <i class="fas fa-at" style="font-size: 1.2rem; opacity: 0.6;"></i>
+        <a href="mailto:anonymous20001746@gmail.com" id="emailLink">anonymous20001746@gmail.com</a>
+        <button class="copy-btn" id="copyEmailBtn" aria-label="Copy email">
+          <i class="fas fa-copy"></i> copy
+        </button>
+      </div>
+    </div>
+
+    <!-- EXACT warning message as requested -->
+    <div class="warning-message">
+      <p>
+        <i class="fas fa-triangle-exclamation"></i>
+        <span>
+          <strong>please don't send spam tickets</strong> to this contact information, 
+          while this website is constantly under monitoring for security reasons
+          <span class="badge-monitor"><i class="fas fa-eye" style="margin-right: 4px;"></i> 24/7</span>
+        </span>
+      </p>
+    </div>
+
+    <!-- footer with back link & copyright -->
+    <div class="footer-note">
+      <a href="https://omidbcoderr.github.io/cybershield.ai/" target="_blank" rel="noopener">
+        <i class="fas fa-arrow-left"></i> back to platform
+      </a>
+      <div class="copyright">
+        <i class="fas fa-copyright"></i> omidbcoderr · CyberShield
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      // DOM elements
+      const copyBtn = document.getElementById('copyEmailBtn');
+      const emailLink = document.getElementById('emailLink');
+      const emailText = 'anonymous20001746@gmail.com';
+
+      // Copy email functionality with feedback
+      copyBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        // Use modern clipboard API
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(emailText)
+            .then(() => {
+              // brief visual feedback
+              const originalHtml = copyBtn.innerHTML;
+              copyBtn.innerHTML = '<i class="fas fa-check"></i> copied!';
+              copyBtn.style.borderColor = '#4ade80';
+              copyBtn.style.color = '#4ade80';
+              setTimeout(() => {
+                copyBtn.innerHTML = originalHtml;
+                copyBtn.style.borderColor = 'rgba(0, 255, 255, 0.2)';
+                copyBtn.style.color = '#a0b8d9';
+              }, 2000);
+            })
+            .catch(err => {
+              // fallback: select and document.execCommand (legacy)
+              fallbackCopy(emailText);
+            });
+        } else {
+          fallbackCopy(emailText);
+        }
+      });
+
+      // fallback copy method for older browsers
+      function fallbackCopy(text) {
+        // Create temporary input
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.opacity = '0';
+        textArea.style.left = '-9999px';
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+          const successful = document.execCommand('copy');
+          if (successful) {
+            const originalHtml = copyBtn.innerHTML;
+            copyBtn.innerHTML = '<i class="fas fa-check"></i> copied!';
+            copyBtn.style.borderColor = '#4ade80';
+            copyBtn.style.color = '#4ade80';
+            setTimeout(() => {
+              copyBtn.innerHTML = originalHtml;
+              copyBtn.style.borderColor = 'rgba(0, 255, 255, 0.2)';
+              copyBtn.style.color = '#a0b8d9';
+            }, 2000);
+          } else {
+            alert('Could not copy email. Please select and copy manually.');
+          }
+        } catch (err) {
+          alert('Unable to copy. Please copy manually: ' + text);
+        }
+        document.body.removeChild(textArea);
+      }
+
+      // optional: prevent default mailto click if we want (but we keep it)
+      // just a small extra: add title
+      copyBtn.setAttribute('title', 'Copy email address');
+
+      // simple analytics / monitoring simulation (no-op, but keeps the "monitoring" vibe)
+      console.log('🔒 CyberShield contact page · secure channel active');
+    })();
+  </script>
+</body>
+</html>
