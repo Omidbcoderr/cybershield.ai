@@ -568,6 +568,7 @@
       <div class="msg err hidden" id="loginMsg"></div>
     </form>
     <div class="modal-switch">Don't have an account? <a onclick="switchModal('login','signup')">Sign Up</a></div>
+  </div>
 </div>
 
 <!-- SIGNUP MODAL -->
@@ -632,7 +633,11 @@ function currentUser(){
 }
 
 /* ---------- MODALS ---------- */
-function openModal(name){ document.getElementById(name+'Modal').classList.remove('hidden'); }
+function openModal(name){
+  document.querySelectorAll('.modal-bg').forEach(m => m.classList.add('hidden'));
+  const el = document.getElementById(name+'Modal');
+  if(el) el.classList.remove('hidden');
+}
 function closeModal(name){ document.getElementById(name+'Modal').classList.add('hidden'); }
 function switchModal(from,to){ closeModal(from); openModal(to); }
 
