@@ -1,963 +1,299 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="author" content="©omidbcoderr">
-<title>CyberShield AI by ©omidbcoderr</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سایبرشیلد | مشاوره و ارزیابی امنیت سایبری</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0a0f18;
-    --bg-panel:#101826;
-    --bg-raised:#141f30;
-    --line:#223148;
-    --text:#dbe6f2;
-    --text-dim:#7f92a8;
-    --signal:#33ffb3;
-    --signal-dim:#1c8f66;
-    --amber:#ffb020;
-    --red:#ff5470;
-    --font-display:'Space Mono', monospace;
-    --font-body:'Inter', sans-serif;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0; background:var(--bg); color:var(--text);
-    font-family:var(--font-body);
-    background-image:
-      linear-gradient(rgba(51,255,179,0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(51,255,179,0.035) 1px, transparent 1px);
-    background-size:34px 34px;
-  }
-  a{color:inherit;}
-  ::selection{background:var(--signal); color:#03110c;}
-  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
-
-  /* NAV */
-  header{
-    position:sticky; top:0; z-index:50;
-    background:rgba(10,15,24,0.88); backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  nav.wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
-  .brand{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:700; letter-spacing:0.5px;}
-  .brand .dot{width:9px; height:9px; border-radius:50%; background:var(--signal); box-shadow:0 0 10px var(--signal);}
-  .navlinks{display:flex; gap:26px; align-items:center; font-size:14px;}
-  .navlinks a{text-decoration:none; color:var(--text-dim); transition:color .15s;}
-  .navlinks a:hover, .navlinks a.active{color:var(--signal);}
-  .navlinks .admin-link{display:none; color:var(--amber);}
-  .navlinks .admin-link.show{display:inline;}
-  .navcta{display:flex; gap:10px;}
-  .btn{
-    font-family:var(--font-body); font-weight:600; font-size:13.5px;
-    border-radius:6px; padding:9px 16px; cursor:pointer; border:1px solid transparent;
-    transition:transform .12s ease, background .15s, border-color .15s;
-  }
-  .btn:active{transform:scale(0.97);}
-  .btn-ghost{background:transparent; border-color:var(--line); color:var(--text);}
-  .btn-ghost:hover{border-color:var(--signal); color:var(--signal);}
-  .btn-solid{background:var(--signal); color:#03110c;}
-  .btn-solid:hover{background:#5affc9;}
-  .btn-danger{background:transparent; border-color:var(--red); color:var(--red);}
-  .btn-danger:hover{background:rgba(255,84,112,0.12);}
-  .btn-sm{padding:6px 12px; font-size:12.5px;}
-  .hidden{display:none !important;}
-
-  /* HERO */
-  section{padding:88px 0;}
-  .hero{padding-top:96px; text-align:left; position:relative; overflow:hidden;}
-  .eyebrow{
-    font-family:var(--font-display); color:var(--signal); font-size:12.5px;
-    letter-spacing:2.5px; text-transform:uppercase; display:flex; align-items:center; gap:10px;
-  }
-  .eyebrow::before{content:''; width:26px; height:1px; background:var(--signal);}
-  h1{font-size:clamp(34px,5vw,58px); line-height:1.05; margin:18px 0 20px; letter-spacing:-0.5px;}
-  h1 .accent{color:var(--signal);}
-  .lede{max-width:620px; color:var(--text-dim); font-size:17px; line-height:1.6;}
-  .hero-actions{display:flex; gap:14px; margin-top:32px;}
-  .scanbar{
-    margin-top:56px; border:1px solid var(--line); background:var(--bg-panel); border-radius:8px;
-    padding:16px 20px; font-family:var(--font-display); font-size:13px; color:var(--signal-dim);
-    display:flex; justify-content:space-between; overflow:hidden; position:relative;
-  }
-  .scanbar::after{
-    content:''; position:absolute; top:0; left:-40%; width:40%; height:100%;
-    background:linear-gradient(90deg, transparent, rgba(51,255,179,0.12), transparent);
-    animation:scan 3.2s linear infinite;
-  }
-  @keyframes scan{ to{ left:120%; } }
-
-  h2{font-size:30px; margin:0 0 8px; letter-spacing:-0.3px;}
-  .section-head{margin-bottom:44px;}
-  .section-head .eyebrow{margin-bottom:14px;}
-  .section-head p{color:var(--text-dim); max-width:560px; font-size:15px;}
-
-  /* FEATURE CARDS */
-  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
-  .card{
-    background:var(--bg-panel); border:1px solid var(--line); border-radius:10px; padding:26px;
-    transition:border-color .15s, transform .15s;
-  }
-  .card:hover{border-color:var(--signal-dim); transform:translateY(-2px);}
-  .card .icon{font-size:26px;}
-  .card h3{font-size:16.5px; margin:14px 0 8px; font-family:var(--font-display);}
-  .card p{color:var(--text-dim); font-size:14px; line-height:1.6; margin:0;}
-
-  /* PRICING */
-  .pricing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
-  .price-card{
-    background:var(--bg-panel); border:1px solid var(--line); border-radius:10px; padding:30px 26px;
-    display:flex; flex-direction:column;
-  }
-  .price-card.featured{border-color:var(--signal); box-shadow:0 0 0 1px var(--signal), 0 20px 40px -20px rgba(51,255,179,0.3);}
-  .price-card .tier{font-family:var(--font-display); font-size:14px; color:var(--signal); text-transform:uppercase; letter-spacing:1.5px;}
-  .price-card .amount{font-size:36px; font-weight:700; margin:14px 0 20px; font-family:var(--font-display);}
-  .price-card .amount span{font-size:14px; color:var(--text-dim); font-weight:400;}
-  .price-card ul{list-style:none; padding:0; margin:0 0 26px; flex:1;}
-  .price-card li{padding:7px 0; font-size:13.5px; color:var(--text-dim); border-top:1px solid var(--line);}
-  .price-card li:first-child{border-top:none;}
-  .price-card li::before{content:'▸ '; color:var(--signal);}
-
-  /* TICKET / SUPPORT */
-  .support-layout{display:grid; grid-template-columns:1.1fr 1.4fr; gap:28px; align-items:start;}
-  .panel{background:var(--bg-panel); border:1px solid var(--line); border-radius:10px; padding:26px;}
-  .panel h3{font-family:var(--font-display); font-size:15px; margin:0 0 18px; display:flex; align-items:center; gap:10px;}
-  .panel h3::before{content:''; width:6px; height:6px; background:var(--signal); border-radius:50%;}
-  label{display:block; font-size:12.5px; color:var(--text-dim); margin:14px 0 6px; text-transform:uppercase; letter-spacing:0.6px;}
-  label:first-of-type{margin-top:0;}
-  input[type=text], input[type=email], input[type=password], input[type=url], select, textarea{
-    width:100%; background:var(--bg-raised); border:1px solid var(--line); color:var(--text);
-    border-radius:6px; padding:10px 12px; font-family:var(--font-body); font-size:14px;
-  }
-  textarea{resize:vertical; min-height:90px;}
-  input:focus, select:focus, textarea:focus{outline:none; border-color:var(--signal);}
-  .row2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
-  .form-foot{margin-top:20px; display:flex; align-items:center; justify-content:space-between;}
-  .msg{font-size:13px; margin-top:10px;}
-  .msg.ok{color:var(--signal);}
-  .msg.err{color:var(--red);}
-
-  table{width:100%; border-collapse:collapse; font-size:13.5px;}
-  th, td{text-align:left; padding:10px 8px; border-bottom:1px solid var(--line);}
-  th{color:var(--text-dim); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;}
-  tr:hover td{background:rgba(51,255,179,0.03);}
-  .badge{
-    display:inline-block; padding:3px 9px; border-radius:20px; font-size:11px; font-family:var(--font-display);
-    text-transform:uppercase; letter-spacing:0.5px;
-  }
-  .badge.open{background:rgba(255,176,32,0.15); color:var(--amber);}
-  .badge.progress{background:rgba(51,255,179,0.12); color:var(--signal);}
-  .badge.resolved{background:rgba(127,146,168,0.15); color:var(--text-dim);}
-  .badge.high{background:rgba(255,84,112,0.15); color:var(--red);}
-  .badge.medium{background:rgba(255,176,32,0.15); color:var(--amber);}
-  .badge.low{background:rgba(127,146,168,0.15); color:var(--text-dim);}
-  .empty-row td{color:var(--text-dim); text-align:center; padding:26px 0;}
-
-  /* NEWS / REPORTS FEED */
-  .feed-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
-  .post-card{background:var(--bg-panel); border:1px solid var(--line); border-radius:10px; overflow:hidden;}
-  .post-card .media{width:100%; aspect-ratio:16/9; background:#050a10; display:flex; align-items:center; justify-content:center; overflow:hidden;}
-  .post-card .media img, .post-card .media video{width:100%; height:100%; object-fit:cover;}
-  .post-card .media .noimg{color:var(--text-dim); font-size:12px; font-family:var(--font-display);}
-  .post-card .body{padding:18px 20px;}
-  .post-card h4{margin:0 0 8px; font-size:15px;}
-  .post-card p{color:var(--text-dim); font-size:13.5px; line-height:1.55; margin:0 0 12px;}
-  .post-meta{font-size:11.5px; color:var(--signal-dim); font-family:var(--font-display);}
-
-  /* DASHBOARD */
-  .dash-shell{display:grid; grid-template-columns:230px 1fr; gap:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--bg-panel);}
-  .dash-side{border-right:1px solid var(--line); padding:22px 0;}
-  .dash-side .who{padding:0 20px 18px; border-bottom:1px solid var(--line); margin-bottom:14px;}
-  .dash-side .who .avatar{width:40px; height:40px; border-radius:50%; background:var(--signal); color:#03110c; display:flex; align-items:center; justify-content:center; font-weight:700; font-family:var(--font-display);}
-  .dash-side .who .name{margin-top:10px; font-weight:600; font-size:14px;}
-  .dash-side .who .plan{font-size:11.5px; color:var(--signal); text-transform:uppercase; letter-spacing:0.5px;}
-  .dash-tab{
-    display:flex; align-items:center; gap:10px; padding:11px 20px; font-size:13.5px; color:var(--text-dim);
-    cursor:pointer; border-left:2px solid transparent;
-  }
-  .dash-tab:hover{color:var(--text);}
-  .dash-tab.active{color:var(--signal); border-left-color:var(--signal); background:rgba(51,255,179,0.05);}
-  .dash-tab.admin-only{display:none;}
-  .dash-tab.admin-only.show{display:flex;}
-  .dash-main{padding:30px 32px;}
-  .dash-pane{display:none;}
-  .dash-pane.active{display:block;}
-  .stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:26px;}
-  .stat{background:var(--bg-raised); border:1px solid var(--line); border-radius:8px; padding:16px 18px;}
-  .stat .num{font-family:var(--font-display); font-size:24px; color:var(--signal);}
-  .stat .lbl{font-size:12px; color:var(--text-dim); margin-top:4px;}
-  .toolbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;}
-  .panelbox{border:1px solid var(--line); border-radius:8px; padding:20px; background:var(--bg-raised); margin-bottom:20px;}
-  .reply-list{margin-top:10px; padding-left:0; list-style:none;}
-  .reply-list li{font-size:12.5px; color:var(--text-dim); padding:6px 0; border-top:1px dashed var(--line);}
-  .reply-list li b{color:var(--text);}
-  .media-preview{margin-top:12px; max-width:220px; border-radius:6px; overflow:hidden; border:1px solid var(--line);}
-  .media-preview img{width:100%; display:block;}
-
-  /* MODAL */
-  .modal-bg{
-    position:fixed; inset:0; background:rgba(5,8,13,0.75); backdrop-filter:blur(3px);
-    display:flex; align-items:center; justify-content:center; z-index:100;
-  }
-  .modal{background:var(--bg-panel); border:1px solid var(--line); border-radius:12px; padding:32px; width:100%; max-width:400px; position:relative;}
-  .modal .close{position:absolute; top:16px; right:18px; cursor:pointer; color:var(--text-dim); font-size:18px;}
-  .modal h3{font-family:var(--font-display); margin:0 0 22px;}
-  .modal-switch{margin-top:16px; font-size:13px; color:var(--text-dim); text-align:center;}
-  .modal-switch a{color:var(--signal); cursor:pointer; text-decoration:underline;}
-
-  footer{border-top:1px solid var(--line); padding:50px 0 30px; color:var(--text-dim); font-size:13px;}
-  footer .cols{display:grid; grid-template-columns:2fr 1fr 1fr; gap:30px; margin-bottom:30px;}
-  footer h4{color:var(--text); font-size:13px; margin:0 0 12px; font-family:var(--font-display);}
-  footer .bottom{border-top:1px solid var(--line); padding-top:20px; display:flex; justify-content:space-between;}
-
-  .ticket-reply-row{display:flex; gap:8px; margin-top:10px;}
-
-  @media (max-width: 900px){
-    .grid3, .pricing-grid, .feed-grid{grid-template-columns:1fr;}
-    .support-layout{grid-template-columns:1fr;}
-    .dash-shell{grid-template-columns:1fr;}
-    .dash-side{display:flex; overflow-x:auto; border-right:none; border-bottom:1px solid var(--line); padding:12px;}
-    .navlinks{display:none;}
-    footer .cols{grid-template-columns:1fr;}
-    .row2{grid-template-columns:1fr; gap:0;}
-    .dash-main{padding:24px 18px;}
-  }
-
-  @media (max-width: 640px){
-    section{padding:56px 0;}
-    .hero{padding-top:56px;}
-    h1{font-size:clamp(28px,8vw,38px);}
-    .lede{font-size:15px;}
-    .hero-actions{flex-direction:column;}
-    .hero-actions .btn{width:100%; text-align:center;}
-    .scanbar{flex-direction:column; gap:6px; font-size:11.5px;}
-    .panel, .panelbox{padding:18px;}
-    .dash-main{padding:18px 14px;}
-    .dash-side{padding:10px;}
-    .toolbar{flex-direction:column; align-items:flex-start; gap:10px;}
-    .toolbar select{width:100%;}
-    .ticket-reply-row{flex-direction:column;}
-    .ticket-reply-row button{width:100%;}
-    .media-preview{max-width:100%;}
-    table{font-size:12.5px;}
-    th, td{padding:8px 6px;}
-    .stat-row{grid-template-columns:1fr 1fr; gap:10px;}
-    .modal{padding:24px 20px; max-width:92vw;}
-    .post-card .body{padding:14px 16px;}
-    #postImageFile{width:100%;}
-    .dash-tab{padding:10px 14px; font-size:13px; white-space:nowrap;}
-    .form-foot{flex-direction:column; align-items:stretch; gap:10px;}
-    .form-foot .btn{width:100%;}
-    .toolbar .btn{width:100%;}
-  }
-
-  @media (max-width: 420px){
-    .stat-row{grid-template-columns:1fr;}
-  }
-
-  input[type=file]{
-    width:100%; background:var(--bg-raised); border:1px solid var(--line); color:var(--text-dim);
-    border-radius:6px; padding:8px 10px; font-size:12.5px; font-family:var(--font-body);
-  }
-  input[type=file]::file-selector-button{
-    background:var(--signal); color:#03110c; border:none; border-radius:4px; padding:6px 10px;
-    font-size:12px; font-weight:600; cursor:pointer; margin-right:10px;
-  }
-
-  :focus-visible{outline:2px solid var(--signal); outline-offset:2px;}
+:root{
+--bg:#f4f7fb;--panel:#fff;--raised:#eef3f9;--line:#d6e0ec;--text:#0f1b2d;--dim:#51647c;
+--signal:#00855a;--signal-bg:rgba(0,133,90,.1);--amber:#a86500;--red:#c42846;--on-signal:#fff;
+color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]){
+--bg:#0a0f18;--panel:#101826;--raised:#141f30;--line:#223148;--text:#dbe6f2;--dim:#8aa0b8;
+--signal:#33ffb3;--signal-bg:rgba(51,255,179,.1);--amber:#ffb020;--red:#ff5470;--on-signal:#03110c;color-scheme:dark;}
+}
+:root[data-theme="dark"]{
+--bg:#0a0f18;--panel:#101826;--raised:#141f30;--line:#223148;--text:#dbe6f2;--dim:#8aa0b8;
+--signal:#33ffb3;--signal-bg:rgba(51,255,179,.1);--amber:#ffb020;--red:#ff5470;--on-signal:#03110c;color-scheme:dark;}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;line-height:1.8;}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg);}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-weight:800;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px var(--signal)}
+.links{display:flex;gap:22px;font-size:14px}
+.links a{text-decoration:none;color:var(--dim)}.links a:hover{color:var(--signal)}
+.btn{font:inherit;font-weight:700;font-size:14px;border-radius:8px;padding:10px 18px;cursor:pointer;border:1px solid transparent;text-decoration:none;display:inline-block;text-align:center}
+.btn-solid{background:var(--signal);color:var(--on-signal)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--signal);color:var(--signal)}
+section{padding:72px 0}
+.eyebrow{color:var(--signal);font-size:13px;font-weight:700;letter-spacing:.5px;margin-bottom:8px}
+h1{font-size:clamp(28px,5vw,50px);line-height:1.35;margin:10px 0 16px;font-weight:800}
+h1 em{font-style:normal;color:var(--signal)}
+h2{font-size:28px;margin:0 0 8px}
+.lede{color:var(--dim);max-width:640px;font-size:17px}
+.acts{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.head{margin-bottom:34px}.head p{color:var(--dim);margin:0;max-width:600px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
+.card h3{margin:10px 0 6px;font-size:17px}.card p{margin:0;color:var(--dim);font-size:14.5px}
+.card .ic{font-size:26px}
+.price{display:flex;flex-direction:column}
+.price.feat{border-color:var(--signal);box-shadow:0 0 0 1px var(--signal)}
+.tier{color:var(--signal);font-weight:700}
+.amt{font-size:34px;font-weight:800;margin:8px 0 14px}.amt small{font-size:13px;color:var(--dim);font-weight:400}
+.price ul{list-style:none;padding:0;margin:0 0 22px;flex:1}
+.price li{padding:7px 0;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+.price li:first-child{border:0}.price li::before{content:"✓ ";color:var(--signal)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:block;font-size:13px;color:var(--dim);margin:12px 0 6px}
+input,select,textarea{width:100%;font:inherit;font-size:15px;background:var(--raised);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:100px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--signal);outline-offset:1px}
+input[dir=ltr]{text-align:left}
+.bar{height:8px;border-radius:8px;background:var(--raised);margin:12px 0 6px;overflow:hidden}
+.bar b{display:block;height:100%;width:0;transition:width .25s,background .25s}
+.out{font-size:14px;margin-top:10px;color:var(--dim)}
+.out li{margin:4px 0}
+.tag{display:inline-block;padding:2px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.ok{background:var(--signal-bg);color:var(--signal)}.warn{background:rgba(255,176,32,.15);color:var(--amber)}.bad{background:rgba(255,84,112,.15);color:var(--red)}
+.note{font-size:12.5px;color:var(--dim);margin-top:12px}
+.msg{margin-top:12px;font-size:14px;color:var(--signal)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.steps div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;font-size:14.5px;color:var(--dim)}
+.steps div::before{counter-increment:s;content:counter(s);display:block;color:var(--signal);font-weight:800;font-size:22px}
+.steps b{display:block;color:var(--text)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hidden{display:none}
+pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:13.5px;background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:14px;margin:12px 0 0;max-height:360px;overflow:auto;line-height:1.9}
+@media(max-width:860px){.grid,.tools,.steps{grid-template-columns:1fr}.links{display:none}section{padding:52px 0}}
+@media(max-width:480px){.acts .btn{width:100%}}
 </style>
 </head>
 <body>
+<header><nav class="wrap">
+<div class="brand"><i></i> سایبرشیلد</div>
+<div class="links"><a href="#tools">ابزار رایگان</a><a href="#services">خدمات</a><a href="#pricing">تعرفه‌ها</a><a href="#deal">قرارداد و سرمایه‌گذاری</a><a href="#process">روند کار</a><a href="#contact">تماس</a></div>
+<a class="btn btn-solid" href="#contact">درخواست مشاوره</a>
+</nav></header>
 
-<header>
-  <nav class="wrap">
-    <div class="brand"><span class="dot"></span> CYBERSHIELD_AI</div>
-    <div class="navlinks">
-      <a href="#home">Home</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#support">Support</a>
-      <a href="#reports">Reports</a>
-      <a href="#dashboard">Dashboard</a>
-      <a href="#consulting">Consulting</a>
-      <a href="#dashboard" class="admin-link" id="adminNavLink">Admin</a>
-    </div>
-    <div class="navcta" id="navAuthArea">
-      <button class="btn btn-ghost" onclick="openModal('login')">Login</button>
-      <button class="btn btn-solid" onclick="openModal('signup')">Sign Up</button>
-    </div>
-  </nav>
-</header>
-
-<!-- HERO -->
-<section class="hero wrap" id="home">
-  <div class="eyebrow">AI-Powered Cybersecurity Platform</div>
-  <h1>Protect what you've<br>built with <span class="accent">real-time</span> AI defense.</h1>
-  <p class="lede">Advanced AI security assessments, real-time threat monitoring, and expert consulting — plus a full support desk and admin console built right into the platform.</p>
-  <div class="hero-actions">
-    <button class="btn btn-solid" onclick="location.href='#pricing'">View Plans &amp; Pricing</button>
-    <button class="btn btn-ghost" onclick="location.href='#support'">Open a Support Ticket</button>
-  </div>
-  <div class="scanbar">
-    <span>SYS_STATUS: MONITORING</span><span>THREATS_BLOCKED_TODAY: 14,208</span><span>UPTIME: 99.98%</span>
-  </div>
+<section class="wrap" id="home">
+<div class="eyebrow">مشاوره و ارزیابی امنیت سایبری</div>
+<h1>امنیت کسب‌وکارتان را <em>پیش از نفوذ</em> بسنجید.</h1>
+<p class="lede">ارزیابی آسیب‌پذیری، بررسی امنیت وب‌سایت و زیرساخت، و طراحی برنامهٔ پاسخ به حادثه، همراه با گزارش شفاف و قابل‌اجرا برای تیم فنی و مدیران.</p>
+<div class="acts"><a class="btn btn-solid" href="#tools">استفادهٔ رایگان از ابزارها</a><a class="btn btn-ghost" href="#pricing">مشاهدهٔ تعرفه‌ها</a></div>
 </section>
 
-<!-- FEATURES -->
-<section class="wrap">
-  <div class="section-head">
-    <div class="eyebrow">Core Capabilities</div>
-    <h2>Everything the platform watches for you</h2>
-  </div>
-  <div class="grid3">
-    <div class="card"><div class="icon">🤖</div><h3>AI Security Scanner</h3><p>Advanced vulnerability assessment powered by machine learning algorithms across your full stack.</p></div>
-    <div class="card"><div class="icon">📊</div><h3>Threat Intelligence</h3><p>Real-time global threat monitoring with instant alerts the moment something looks wrong.</p></div>
-    <div class="card"><div class="icon">🌐</div><h3>Network Monitor</h3><p>AI-driven network traffic analysis and anomaly detection, tuned to your environment.</p></div>
-  </div>
+<section class="wrap" id="tools">
+<div class="head"><div class="eyebrow">ابزارهای رایگان</div><h2>همین حالا امتحان کنید</h2><p>هر دو ابزار کاملاً داخل مرورگر شما اجرا می‌شوند و هیچ داده‌ای ارسال یا ذخیره نمی‌شود.</p></div>
+<div class="tools">
+<div class="panel">
+<h3 style="margin-top:0">سنجش قدرت گذرواژه</h3>
+<label for="pw">گذرواژه</label>
+<input id="pw" type="password" dir="ltr" autocomplete="off" placeholder="یک گذرواژه تایپ کنید">
+<div class="bar"><b id="pwBar"></b></div>
+<div id="pwOut" class="out">منتظر ورودی…</div>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">بررسی مشکوک‌بودن لینک (فیشینگ)</h3>
+<label for="url">آدرس لینک</label>
+<input id="url" type="text" dir="ltr" placeholder="https://example.com/login">
+<div style="margin-top:12px"><button class="btn btn-solid" id="chk" type="button">بررسی کن</button></div>
+<div id="urlOut" class="out"></div>
+<div class="note">این بررسی فقط بر پایهٔ نشانه‌های ظاهری آدرس است و جایگزین ابزار تخصصی نیست.</div>
+</div>
+</div>
 </section>
 
-<!-- PRICING -->
+<section class="wrap" id="services">
+<div class="head"><div class="eyebrow">خدمات</div><h2>آنچه ارائه می‌دهیم</h2></div>
+<div class="grid">
+<div class="card"><div class="ic">🔍</div><h3>ارزیابی آسیب‌پذیری</h3><p>شناسایی ضعف‌های وب‌سایت و سرویس‌ها، اولویت‌بندی بر اساس ریسک و ارائهٔ راهکار رفع.</p></div>
+<div class="card"><div class="ic">☁️</div><h3>معماری امنیت ابری</h3><p>بازبینی تنظیمات ابری، مدیریت دسترسی و طراحی بر پایهٔ اصل «عدم اعتماد پیش‌فرض».</p></div>
+<div class="card"><div class="ic">🚨</div><h3>برنامهٔ پاسخ به حادثه</h3><p>تدوین سناریوها و دستورالعمل‌های واکنش و تمرین میزی برای تیم شما.</p></div>
+</div>
+</section>
+
 <section class="wrap" id="pricing">
-  <div class="section-head">
-    <div class="eyebrow">Pricing</div>
-    <h2>Simple, transparent plans</h2>
-    <p>All plans include 24/7 support and regular updates.</p>
-  </div>
-  <div class="pricing-grid">
-    <div class="price-card">
-      <div class="tier">🛡️ Starter</div>
-      <div class="amount">$499 <span>/ scan</span></div>
-      <ul><li>Basic Vulnerability Scan</li><li>AI Risk Assessment Report</li><li>Email Support</li><li>1 Domain Assessment</li></ul>
-      <button class="btn btn-ghost" onclick="openModal('signup')">Get Started</button>
-    </div>
-    <div class="price-card featured">
-      <div class="tier">⚡ Professional</div>
-      <div class="amount">$1,999 <span>/ month</span></div>
-      <ul><li>Advanced AI Scanning</li><li>24/7 Threat Monitoring</li><li>Priority Support</li><li>Unlimited Assessments</li></ul>
-      <button class="btn btn-solid" onclick="openModal('signup')">Get Started</button>
-    </div>
-    <div class="price-card">
-      <div class="tier">🏢 Enterprise</div>
-      <div class="amount">$4,999 <span>/ month</span></div>
-      <ul><li>Full Security Suite</li><li>Dedicated Consultant</li><li>Incident Response 24/7</li><li>Compliance Management</li></ul>
-      <button class="btn btn-ghost" onclick="openModal('signup')">Contact Sales</button>
-    </div>
-  </div>
-</section>
-
-<!-- SUPPORT TICKET SYSTEM -->
-<section class="wrap" id="support">
-  <div class="section-head">
-    <div class="eyebrow">Support Desk</div>
-    <h2>Submit and track support tickets</h2>
-    <p>Log in to open a ticket. Our team (and the admin console) can respond and update its status.</p>
-  </div>
-  <div class="support-layout">
-    <div class="panel">
-      <h3>New Ticket</h3>
-      <div id="ticketLoggedOut">
-        <p style="color:var(--text-dim); font-size:14px;">Please <a style="color:var(--signal); cursor:pointer;" onclick="openModal('login')">log in</a> or <a style="color:var(--signal); cursor:pointer;" onclick="openModal('signup')">create an account</a> to submit a ticket.</p>
-      </div>
-      <form id="ticketForm" class="hidden" onsubmit="submitTicket(event)">
-        <label>Subject</label>
-        <input type="text" id="tSubject" required placeholder="e.g. Scan failed to complete">
-        <div class="row2">
-          <div>
-            <label>Category</label>
-            <select id="tCategory">
-              <option>Billing</option>
-              <option>Technical Issue</option>
-              <option>Scan / Report</option>
-              <option>Account Access</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div>
-            <label>Priority</label>
-            <select id="tPriority">
-              <option value="low">Low</option>
-              <option value="medium" selected>Medium</option>
-              <option value="high">High</option>
-            </select>
-          </div>
-        </div>
-        <label>Description</label>
-        <textarea id="tMessage" required placeholder="Describe the issue in detail..."></textarea>
-        <div class="form-foot">
-          <button type="submit" class="btn btn-solid">Submit Ticket</button>
-        </div>
-        <div class="msg ok hidden" id="ticketMsg">Ticket submitted — you can track it below.</div>
-      </form>
-    </div>
-    <div class="panel">
-      <h3>My Tickets</h3>
-      <table>
-        <thead><tr><th>ID</th><th>Subject</th><th>Priority</th><th>Status</th></tr></thead>
-        <tbody id="myTicketsBody"><tr class="empty-row"><td colspan="4">Log in to see your tickets</td></tr></tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- REPORTS / POSTS FEED (public read, admin-only compose) -->
-<section class="wrap" id="reports">
-  <div class="section-head">
-    <div class="eyebrow">Reports &amp; Posts</div>
-    <h2>Latest from the CyberShield team</h2>
-    <p>Published only by admins from the admin dashboard.</p>
-  </div>
-  <div class="feed-grid" id="publicFeed"></div>
-</section>
-
-<!-- DASHBOARD -->
-<section class="wrap" id="dashboard">
-  <div class="section-head">
-    <div class="eyebrow">Console</div>
-    <h2>Dashboard</h2>
-  </div>
-
-  <div id="dashLoggedOut" class="panel">
-    <p style="color:var(--text-dim);">Please <a style="color:var(--signal); cursor:pointer;" onclick="openModal('login')">log in</a> to access your dashboard.</p>
-  </div>
-
-  <div id="dashShell" class="dash-shell hidden">
-    <div class="dash-side">
-      <div class="who">
-        <div class="avatar" id="dashAvatar">U</div>
-        <div class="name" id="dashName">User Name</div>
-        <div class="plan" id="dashPlan">Free Plan</div>
-      </div>
-      <div class="dash-tab active" data-pane="overview">📊 Overview</div>
-      <div class="dash-tab" data-pane="tickets">🎫 My Tickets</div>
-      <div class="dash-tab" data-pane="settings">⚙️ Settings</div>
-      <div class="dash-tab admin-only" id="tabAdminUsers" data-pane="adminUsers">👥 All Users</div>
-      <div class="dash-tab admin-only" id="tabAdminTickets" data-pane="adminTickets">🛠 All Tickets</div>
-      <div class="dash-tab admin-only" id="tabAdminCompose" data-pane="adminCompose">📝 Compose Post</div>
-      <div class="dash-tab" style="margin-top:20px; color:var(--red);" onclick="logout()">↩ Log Out</div>
-    </div>
-
-    <div class="dash-main">
-      <!-- OVERVIEW -->
-      <div class="dash-pane active" id="pane-overview">
-        <div class="stat-row">
-          <div class="stat"><div class="num" id="statMyTickets">0</div><div class="lbl">My Open Tickets</div></div>
-          <div class="stat"><div class="num" id="statMemberSince">—</div><div class="lbl">Member Since</div></div>
-          <div class="stat"><div class="num" id="statPlan">Free</div><div class="lbl">Current Plan</div></div>
-        </div>
-        <div class="panelbox">Welcome back. Use <b>My Tickets</b> to track support requests, or head to the <a style="color:var(--signal);" href="#reports">Reports feed</a> for the latest updates from the team.</div>
-      </div>
-
-      <!-- MY TICKETS -->
-      <div class="dash-pane" id="pane-tickets">
-        <h3 style="font-family:var(--font-display); font-size:15px;">My Tickets</h3>
-        <table>
-          <thead><tr><th>ID</th><th>Subject</th><th>Priority</th><th>Status</th><th>Latest Reply</th></tr></thead>
-          <tbody id="dashMyTicketsBody"></tbody>
-        </table>
-      </div>
-
-      <!-- SETTINGS -->
-      <div class="dash-pane" id="pane-settings">
-        <div class="panelbox">
-          <label>Display Name</label>
-          <input type="text" id="settingsName">
-          <label>Email</label>
-          <input type="text" id="settingsEmail" disabled>
-          <div class="form-foot"><button class="btn btn-solid btn-sm" onclick="saveSettings()">Save Changes</button></div>
-        </div>
-      </div>
-
-      <!-- ADMIN: ALL USERS -->
-      <div class="dash-pane" id="pane-adminUsers">
-        <div class="toolbar"><h3 style="font-family:var(--font-display); font-size:15px;">Registered Users</h3></div>
-        <table>
-          <thead><tr><th>Name</th><th>Email</th><th>Plan</th><th>Role</th><th>Joined</th></tr></thead>
-          <tbody id="adminUsersBody"></tbody>
-        </table>
-      </div>
-
-      <!-- ADMIN: ALL TICKETS -->
-      <div class="dash-pane" id="pane-adminTickets">
-        <div class="toolbar"><h3 style="font-family:var(--font-display); font-size:15px;">All Support Tickets</h3></div>
-        <div id="adminTicketsList"></div>
-      </div>
-
-      <!-- ADMIN: COMPOSE POST -->
-      <div class="dash-pane" id="pane-adminCompose">
-        <div class="panelbox">
-          <label>Title</label>
-          <input type="text" id="postTitle" placeholder="New threat advisory...">
-          <label>Body</label>
-          <textarea id="postBody" placeholder="Write the report or post content..."></textarea>
-          <div class="row2">
-            <div>
-              <label>Photo (optional)</label>
-              <input type="file" id="postImageFile" accept="image/*" onchange="previewPostImage(event)">
-            </div>
-            <div>
-              <label>Video URL (optional)</label>
-              <input type="url" id="postVideoUrl" placeholder="https://... .mp4 or embed link">
-            </div>
-          </div>
-          <div class="media-preview hidden" id="postImagePreviewWrap"><img id="postImagePreview"></div>
-          <div class="form-foot">
-            <button class="btn btn-solid" onclick="publishPost()">Publish Post</button>
-          </div>
-          <div class="msg ok hidden" id="postMsg">Post published to the Reports feed.</div>
-        </div>
-        <h3 style="font-family:var(--font-display); font-size:14px; margin-top:30px;">Published Posts</h3>
-        <div id="adminPostsList"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONSULTING -->
-<section class="wrap" id="consulting">
-  <div class="section-head">
-    <div class="eyebrow">Consulting</div>
-    <h2>Expert cybersecurity consulting</h2>
-    <p>Get personalized security solutions from industry experts with 10+ years of experience.</p>
-  </div>
-  <div class="grid3">
-    <div class="card"><h3>✅ Cloud Security Architecture</h3><p>Zero-trust design and cloud hardening reviews.</p></div>
-    <div class="card"><h3>✅ AI / ML Security Solutions</h3><p>Model and pipeline risk assessments.</p></div>
-    <div class="card"><h3>✅ Incident Response Planning</h3><p>24/7 response playbooks and tabletop exercises.</p></div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <h4>🛡️ CyberShield AI</h4>
-        <p>Advanced cybersecurity solutions powered by artificial intelligence.</p>
-      </div>
-      <div>
-        <h4>Quick Links</h4>
-        <p><a href="#home">Home</a></p>
-        <p><a href="#pricing">Pricing</a></p>
-        <p><a href="#consulting">Consulting</a></p>
-      </div>
-      <div>
-        <h4>Developer</h4>
-        <p>©omidbcoderr</p>
-        <p>Full-Stack Developer</p>
-      </div>
-    </div>
-    <div class="bottom">
-      <div>© 2026 CyberShield AI. All rights reserved.</div>
-      <div>Designed &amp; Developed by ©omidbcoderr</div>
-    </div>
-  </div>
-</footer>
-
-<!-- LOGIN MODAL -->
-<div class="modal-bg hidden" id="loginModal">
-  <div class="modal">
-    <span class="close" onclick="closeModal('login')">✕</span>
-    <h3>WELCOME BACK</h3>
-    <form onsubmit="handleLogin(event)">
-      <label>Email</label>
-      <input type="email" id="loginEmail" required>
-      <label>Password</label>
-      <input type="password" id="loginPassword" required>
-      <div class="form-foot"><button type="submit" class="btn btn-solid" style="width:100%;">Login</button></div>
-      <div class="msg err hidden" id="loginMsg"></div>
-    </form>
-    <div class="modal-switch">Don't have an account? <a onclick="switchModal('login','signup')">Sign Up</a></div>
-  </div>
+<div class="head"><div class="eyebrow">تعرفه‌ها</div><h2>بسته‌های شفاف</h2><p>مناسب فروشگاه‌ها و کسب‌وکارهای کوچک؛ بدون قرارداد بلندمدت و با امکان لغو هر ماه. مبالغ به دلار آمریکا است و دامنهٔ کار پیش از شروع مکتوب می‌شود.</p></div>
+<div class="grid">
+<div class="card price"><div class="tier">پایه</div><div class="amt">$149 <small>/ یک‌بار</small></div>
+<ul><li>اسکن آسیب‌پذیری وب‌سایت (یک دامنه)</li><li>گزارش ساده و قابل‌فهم برای غیرفنی‌ها</li><li>فهرست اولویت‌دار اصلاحات</li><li>پشتیبانی ایمیلی</li></ul>
+<a class="btn btn-ghost buy" data-plan="basic" href="#contact">سفارش</a></div>
+<div class="card price feat"><div class="tier">رشد</div><div class="amt">$299 <small>/ ماه</small></div>
+<ul><li>ارزیابی ماهانه تا ۳ دامنه</li><li>پایش و هشدار مستمر</li><li>راهنمایی آموزشی برای کارکنان</li><li>پشتیبانی اولویت‌دار</li></ul>
+<a class="btn btn-solid buy" data-plan="pro" href="#contact">سفارش</a></div>
+<div class="card price"><div class="tier">کسب‌وکار</div><div class="amt">$799 <small>/ ماه</small></div>
+<ul><li>ساعات مشاورهٔ اختصاصی ماهانه</li><li>برنامه و پشتیبانی پاسخ به حادثه</li><li>کمک به انطباق (Compliance)</li><li>دامنه‌های بیشتر با توافق</li></ul>
+<a class="btn btn-ghost buy" data-plan="ent" href="#contact">سفارش</a></div>
 </div>
+</section>
 
-<!-- SIGNUP MODAL -->
-<div class="modal-bg hidden" id="signupModal">
-  <div class="modal">
-    <span class="close" onclick="closeModal('signup')">✕</span>
-    <h3>CREATE ACCOUNT</h3>
-    <form onsubmit="handleSignup(event)">
-      <label>Full Name</label>
-      <input type="text" id="signupName" required>
-      <label>Email</label>
-      <input type="email" id="signupEmail" required>
-      <label>Password</label>
-      <input type="password" id="signupPassword" required minlength="6">
-      <div class="form-foot"><button type="submit" class="btn btn-solid" style="width:100%;">Create Account</button></div>
-      <div class="msg err hidden" id="signupMsg"></div>
-    </form>
-    <div class="modal-switch">Already have an account? <a onclick="switchModal('signup','login')">Login</a></div>
-  </div>
+<section class="wrap" id="process">
+<div class="head"><div class="eyebrow">روند کار</div><h2>از درخواست تا گزارش</h2></div>
+<div class="steps">
+<div><b>درخواست</b>فرم زیر را پر می‌کنید.</div>
+<div><b>توافق دامنه</b>محدودهٔ کار و مجوز تست مکتوب می‌شود.</div>
+<div><b>ارزیابی</b>بررسی فنی انجام می‌شود.</div>
+<div><b>گزارش</b>یافته‌ها و راهکارها تحویل می‌شود.</div>
 </div>
+</section>
+
+<section class="wrap" id="deal">
+<div class="head"><div class="eyebrow">قرارداد و سرمایه‌گذاری</div><h2>مشاورهٔ قیمت‌گذاری، قرارداد و همکاری مالی</h2><p>برای هر کدام فرم جداگانه‌ای هست؛ پیش‌نویس قرارداد را می‌توانید همین‌جا بسازید.</p></div>
+<div class="tools">
+<form class="panel" id="dealForm">
+<h3 style="margin-top:0">درخواست مشاوره</h3>
+<label for="dTopic">موضوع</label>
+<select id="dTopic"><option value="قیمت‌گذاری">مشاورهٔ قیمت‌گذاری خدمات</option><option value="قرارداد">قرارداد خدمات (بررسی یا تنظیم)</option><option value="سرمایه‌گذاری">سرمایه‌گذاری و همکاری مالی</option></select>
+<label for="dName">نام / شرکت</label><input id="dName" required>
+<label for="dEmail">ایمیل</label><input id="dEmail" type="email" dir="ltr" required>
+<label for="dMsg">توضیحات (اندازهٔ کسب‌وکار، بودجه، هدف)</label><textarea id="dMsg" required></textarea>
+<div style="margin-top:16px"><button class="btn btn-solid" type="submit">ارسال درخواست</button></div>
+<div class="note">سرمایه‌گذاری فقط پس از بررسی و توافق مکتوب انجام می‌شود و هیچ بازدهی تضمین نمی‌شود.</div>
+</form>
+<div class="panel">
+<h3 style="margin-top:0">ساخت پیش‌نویس قرارداد خدمات</h3>
+<label for="cA">نام ارائه‌دهنده</label><input id="cA" placeholder="نام شما یا شرکت">
+<label for="cB">نام مشتری</label><input id="cB">
+<label for="cPlan">بسته</label>
+<select id="cPlan"><option value="basic">پایه — $149 یک‌بار</option><option value="pro">رشد — $299/ماه</option><option value="ent">کسب‌وکار — $799/ماه</option></select>
+<label for="cScope">دامنه‌ها / سامانه‌های مشمول</label><input id="cScope" dir="ltr" placeholder="example.com">
+<label for="cPay">شرایط پرداخت</label>
+<select id="cPay"><option value="۵۰٪ پیش از شروع و ۵۰٪ هنگام تحویل گزارش">۵۰٪ پیش‌پرداخت، ۵۰٪ تحویل</option><option value="پرداخت کامل پیش از شروع">پرداخت کامل پیش از شروع</option><option value="ماهانه و پیش از آغاز هر دوره">ماهانه، پیش از هر دوره</option></select>
+<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-solid" id="cGen" type="button">ساخت پیش‌نویس</button><button class="btn btn-ghost hidden" id="cCopy" type="button">کپی متن</button></div>
+<pre class="hidden" id="cOut"></pre>
+<div class="note">این فقط یک الگوی عمومی است، نه مشاورهٔ حقوقی. پیش از امضا حتماً وکیل یا مشاور حقوقی در کشور خودتان آن را بررسی کند.</div>
+</div>
+</div>
+</section>
+
+<section class="wrap" id="contact">
+<div class="head"><div class="eyebrow">تماس</div><h2>درخواست مشاوره</h2><p>توضیح کوتاهی بنویسید؛ در اسرع وقت پاسخ می‌دهیم.</p></div>
+<form class="panel" id="lead" style="max-width:640px">
+<label for="n">نام</label><input id="n" required>
+<label for="e">ایمیل</label><input id="e" type="email" dir="ltr" required>
+<label for="p">بسته</label>
+<select id="p"><option value="basic">پایه — $149 یک‌بار</option><option value="pro">رشد — $299/ماه</option><option value="ent">کسب‌وکار — $799/ماه</option><option value="other">نیاز دیگر</option></select>
+<label for="m">توضیحات</label><textarea id="m" required></textarea>
+<div style="margin-top:16px"><button class="btn btn-solid" type="submit">ارسال درخواست</button></div>
+<div class="msg hidden" id="leadMsg">برنامهٔ ایمیل شما باز شد؛ پیام را ارسال کنید.</div>
+</form>
+</section>
+
+<footer><div class="wrap"><div>© ۲۰۲۶ سایبرشیلد. همهٔ حقوق محفوظ است.</div><div>طراحی و توسعه: omidbcoderr</div></div></footer>
 
 <script>
-/* =========================================================
-   CyberShield AI — client-side demo data layer
-   NOTE: This is a static, front-end-only demo. All data
-   (users, tickets, posts) lives in this browser's
-   localStorage. It is NOT a real multi-user backend —
-   nothing here is shared between different visitors'
-   browsers, and passwords are not securely hashed. Wire
-   this up to a real backend (with proper password hashing
-   and server-side auth) before handling real users.
-   ========================================================= */
+/* ===== تنظیمات: این مقادیر را قبل از انتشار پر کنید ===== */
+var CONFIG = {
+  EMAIL: "thoughts.of.past777@gmail.com",           // ایمیل دریافت درخواست‌ها
+  PAY: { basic: "", pro: "", ent: "" } // لینک پرداخت (مثلاً Stripe Payment Link)
+};
 
-const DB_USERS = 'csai_users';
-const DB_TICKETS = 'csai_tickets';
-const DB_POSTS = 'csai_posts';
-const DB_SESSION = 'csai_session';
-
-function load(key, fallback){
-  try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
-  catch(e){ return fallback; }
-}
-function save(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
-
-function seedIfEmpty(){
-  let users = load(DB_USERS, null);
-  if(!users){
-    users = [
-      { id:'admin-1', name:'Omid Navayifar', email:'omidnavayifar@gmail.com', password:'anonymous20001746', role:'admin', plan:'Enterprise', joined: new Date().toISOString() }
-    ];
-    save(DB_USERS, users);
-  }
-  if(load(DB_TICKETS, null) === null) save(DB_TICKETS, []);
-  if(load(DB_POSTS, null) === null) save(DB_POSTS, []);
-}
-seedIfEmpty();
-
-function currentUser(){
-  const sid = localStorage.getItem(DB_SESSION);
-  if(!sid) return null;
-  return load(DB_USERS, []).find(u => u.id === sid) || null;
-}
-
-/* ---------- MODALS ---------- */
-function openModal(name){
-  document.querySelectorAll('.modal-bg').forEach(m => m.classList.add('hidden'));
-  const el = document.getElementById(name+'Modal');
-  if(el) el.classList.remove('hidden');
-}
-function closeModal(name){ document.getElementById(name+'Modal').classList.add('hidden'); }
-function switchModal(from,to){ closeModal(from); openModal(to); }
-
-/* ---------- AUTH ---------- */
-function handleSignup(e){
-  e.preventDefault();
-  const name = document.getElementById('signupName').value.trim();
-  const email = document.getElementById('signupEmail').value.trim().toLowerCase();
-  const password = document.getElementById('signupPassword').value;
-  const users = load(DB_USERS, []);
-  const msgEl = document.getElementById('signupMsg');
-  if(users.some(u => u.email === email)){
-    msgEl.textContent = 'An account with this email already exists.';
-    msgEl.classList.remove('hidden');
-    return;
-  }
-  const newUser = { id:'u-'+Date.now(), name, email, password, role:'user', plan:'Free', joined:new Date().toISOString() };
-  users.push(newUser);
-  save(DB_USERS, users);
-  localStorage.setItem(DB_SESSION, newUser.id);
-  closeModal('signup');
-  renderAll();
-}
-
-function handleLogin(e){
-  e.preventDefault();
-  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-  const password = document.getElementById('loginPassword').value;
-  const users = load(DB_USERS, []);
-  const msgEl = document.getElementById('loginMsg');
-  const user = users.find(u => u.email === email && u.password === password);
-  if(!user){
-    msgEl.textContent = 'Invalid email or password.';
-    msgEl.classList.remove('hidden');
-    return;
-  }
-  localStorage.setItem(DB_SESSION, user.id);
-  closeModal('login');
-  renderAll();
-}
-
-function logout(){
-  localStorage.removeItem(DB_SESSION);
-  renderAll();
-}
-
-/* ---------- TICKETS ---------- */
-function submitTicket(e){
-  e.preventDefault();
-  const user = currentUser();
-  if(!user) return;
-  const tickets = load(DB_TICKETS, []);
-  const ticket = {
-    id: 'TCK-' + (1000 + tickets.length + 1),
-    userId: user.id,
-    userName: user.name,
-    subject: document.getElementById('tSubject').value.trim(),
-    category: document.getElementById('tCategory').value,
-    priority: document.getElementById('tPriority').value,
-    message: document.getElementById('tMessage').value.trim(),
-    status: 'open',
-    createdAt: new Date().toISOString(),
-    replies: []
-  };
-  tickets.push(ticket);
-  save(DB_TICKETS, tickets);
-  document.getElementById('ticketForm').reset();
-  const msg = document.getElementById('ticketMsg');
-  msg.classList.remove('hidden');
-  setTimeout(()=> msg.classList.add('hidden'), 3500);
-  renderAll();
-}
-
-function badgeFor(kind, value){
-  const map = { open:'open', 'in-progress':'progress', resolved:'resolved', low:'low', medium:'medium', high:'high' };
-  return `<span class="badge ${map[value]||''}">${value}</span>`;
-}
-
-function renderMyTickets(){
-  const user = currentUser();
-  const supportBody = document.getElementById('myTicketsBody');
-  const dashBody = document.getElementById('dashMyTicketsBody');
-  if(!user){
-    supportBody.innerHTML = `<tr class="empty-row"><td colspan="4">Log in to see your tickets</td></tr>`;
-    return;
-  }
-  const tickets = load(DB_TICKETS, []).filter(t => t.userId === user.id).reverse();
-  const rowsSupport = tickets.map(t => `
-    <tr><td>${t.id}</td><td>${escapeHtml(t.subject)}</td><td>${badgeFor('priority', t.priority)}</td><td>${badgeFor('status', t.status)}</td></tr>
-  `).join('');
-  supportBody.innerHTML = rowsSupport || `<tr class="empty-row"><td colspan="4">No tickets yet — submit one above.</td></tr>`;
-
-  if(dashBody){
-    const rowsDash = tickets.map(t => {
-      const lastReply = t.replies.length ? escapeHtml(t.replies[t.replies.length-1].text) : '—';
-      return `<tr><td>${t.id}</td><td>${escapeHtml(t.subject)}</td><td>${badgeFor('priority', t.priority)}</td><td>${badgeFor('status', t.status)}</td><td>${lastReply}</td></tr>`;
-    }).join('');
-    dashBody.innerHTML = rowsDash || `<tr class="empty-row"><td colspan="5">No tickets yet.</td></tr>`;
-  }
-  const statMyTickets = document.getElementById('statMyTickets');
-  if(statMyTickets) statMyTickets.textContent = tickets.filter(t => t.status !== 'resolved').length;
-}
-
-function renderAdminTickets(){
-  const container = document.getElementById('adminTicketsList');
-  if(!container) return;
-  const tickets = load(DB_TICKETS, []).slice().reverse();
-  if(!tickets.length){ container.innerHTML = `<div class="panelbox">No tickets have been submitted yet.</div>`; return; }
-  container.innerHTML = tickets.map(t => `
-    <div class="panelbox">
-      <div class="toolbar">
-        <div>
-          <b>${t.id}</b> — ${escapeHtml(t.subject)}
-          <div style="font-size:12px; color:var(--text-dim); margin-top:4px;">From ${escapeHtml(t.userName)} · ${t.category} · ${badgeFor('priority',t.priority)}</div>
-        </div>
-        <select onchange="updateTicketStatus('${t.id}', this.value)">
-          <option value="open" ${t.status==='open'?'selected':''}>Open</option>
-          <option value="in-progress" ${t.status==='in-progress'?'selected':''}>In Progress</option>
-          <option value="resolved" ${t.status==='resolved'?'selected':''}>Resolved</option>
-        </select>
-      </div>
-      <p style="font-size:13.5px; color:var(--text-dim); margin:10px 0 0;">${escapeHtml(t.message)}</p>
-      <ul class="reply-list">
-        ${t.replies.map(r => `<li><b>${escapeHtml(r.from)}:</b> ${escapeHtml(r.text)}</li>`).join('')}
-      </ul>
-      <div class="ticket-reply-row">
-        <input type="text" placeholder="Write a reply..." id="reply-${t.id}" style="flex:1;">
-        <button class="btn btn-solid btn-sm" onclick="replyToTicket('${t.id}')">Reply</button>
-      </div>
-    </div>
-  `).join('');
-}
-
-function updateTicketStatus(id, status){
-  const tickets = load(DB_TICKETS, []);
-  const t = tickets.find(x => x.id === id);
-  if(t){ t.status = status; save(DB_TICKETS, tickets); renderAll(); }
-}
-
-function replyToTicket(id){
-  const input = document.getElementById('reply-'+id);
-  const text = input.value.trim();
-  if(!text) return;
-  const tickets = load(DB_TICKETS, []);
-  const t = tickets.find(x => x.id === id);
-  const admin = currentUser();
-  t.replies.push({ from: admin ? admin.name : 'Admin', text, at:new Date().toISOString() });
-  save(DB_TICKETS, tickets);
-  renderAll();
-}
-
-/* ---------- ADMIN: USERS LIST ---------- */
-function renderAdminUsers(){
-  const body = document.getElementById('adminUsersBody');
-  if(!body) return;
-  const users = load(DB_USERS, []);
-  body.innerHTML = users.map(u => `
-    <tr>
-      <td>${escapeHtml(u.name)}</td>
-      <td>${escapeHtml(u.email)}</td>
-      <td>${u.plan}</td>
-      <td>${u.role}</td>
-      <td>${new Date(u.joined).toLocaleDateString()}</td>
-    </tr>
-  `).join('');
-}
-
-/* ---------- ADMIN: POST COMPOSER ---------- */
-let pendingImageDataUrl = null;
-function previewPostImage(e){
-  const file = e.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = function(ev){
-    pendingImageDataUrl = ev.target.result;
-    document.getElementById('postImagePreview').src = pendingImageDataUrl;
-    document.getElementById('postImagePreviewWrap').classList.remove('hidden');
-  };
-  reader.readAsDataURL(file);
-}
-
-function publishPost(){
-  const user = currentUser();
-  if(!user || user.role !== 'admin') return;
-  const title = document.getElementById('postTitle').value.trim();
-  const body = document.getElementById('postBody').value.trim();
-  const videoUrl = document.getElementById('postVideoUrl').value.trim();
-  if(!title || !body) return;
-  const posts = load(DB_POSTS, []);
-  posts.push({
-    id: 'post-'+Date.now(),
-    title, body,
-    image: pendingImageDataUrl || null,
-    video: videoUrl || null,
-    author: user.name,
-    createdAt: new Date().toISOString()
-  });
-  save(DB_POSTS, posts);
-  document.getElementById('postTitle').value = '';
-  document.getElementById('postBody').value = '';
-  document.getElementById('postVideoUrl').value = '';
-  document.getElementById('postImageFile').value = '';
-  document.getElementById('postImagePreviewWrap').classList.add('hidden');
-  pendingImageDataUrl = null;
-  const msg = document.getElementById('postMsg');
-  msg.classList.remove('hidden');
-  setTimeout(()=> msg.classList.add('hidden'), 3000);
-  renderAll();
-}
-
-function deletePost(id){
-  save(DB_POSTS, load(DB_POSTS, []).filter(p => p.id !== id));
-  renderAll();
-}
-
-function renderPosts(){
-  const posts = load(DB_POSTS, []).slice().reverse();
-  const publicFeed = document.getElementById('publicFeed');
-  const adminList = document.getElementById('adminPostsList');
-
-  publicFeed.innerHTML = posts.length ? posts.map(p => `
-    <div class="post-card">
-      <div class="media">
-        ${p.video ? `<video src="${escapeAttr(p.video)}" controls></video>` :
-          p.image ? `<img src="${p.image}" alt="">` :
-          `<span class="noimg">NO MEDIA</span>`}
-      </div>
-      <div class="body">
-        <h4>${escapeHtml(p.title)}</h4>
-        <p>${escapeHtml(p.body)}</p>
-        <div class="post-meta">${escapeHtml(p.author)} · ${new Date(p.createdAt).toLocaleDateString()}</div>
-      </div>
-    </div>
-  `).join('') : `<div class="panelbox">No reports published yet. Check back soon.</div>`;
-
-  if(adminList){
-    adminList.innerHTML = posts.length ? posts.map(p => `
-      <div class="panelbox">
-        <div class="toolbar">
-          <div><b>${escapeHtml(p.title)}</b><div style="font-size:12px; color:var(--text-dim);">${new Date(p.createdAt).toLocaleString()}</div></div>
-          <button class="btn btn-danger btn-sm" onclick="deletePost('${p.id}')">Delete</button>
-        </div>
-      </div>
-    `).join('') : `<div class="panelbox">Nothing published yet.</div>`;
-  }
-}
-
-/* ---------- SETTINGS ---------- */
-function saveSettings(){
-  const user = currentUser();
-  if(!user) return;
-  const users = load(DB_USERS, []);
-  const u = users.find(x => x.id === user.id);
-  u.name = document.getElementById('settingsName').value.trim() || u.name;
-  save(DB_USERS, users);
-  renderAll();
-}
-
-/* ---------- DASH TABS ---------- */
-document.addEventListener('click', function(e){
-  const tab = e.target.closest('.dash-tab[data-pane]');
-  if(!tab) return;
-  document.querySelectorAll('.dash-tab[data-pane]').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.dash-pane').forEach(p => p.classList.remove('active'));
-  tab.classList.add('active');
-  document.getElementById('pane-'+tab.dataset.pane).classList.add('active');
+/* لینک پرداخت: اگر پر شده باشد دکمه مستقیم به پرداخت می‌رود */
+document.querySelectorAll('.buy').forEach(function(a){
+  var l = CONFIG.PAY[a.dataset.plan];
+  if(l){ a.href = l; a.target = "_blank"; a.rel = "noopener"; }
+  else a.addEventListener('click', function(){ document.getElementById('p').value = a.dataset.plan; });
 });
 
-/* ---------- HELPERS ---------- */
-function escapeHtml(str){
-  return (str||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-}
-function escapeAttr(str){ return escapeHtml(str); }
+/* فرم تماس */
+document.getElementById('lead').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var p = document.getElementById('p');
+  var body = 'نام: ' + n.value + '\nایمیل: ' + e.value + '\nبسته: ' + p.options[p.selectedIndex].text + '\n\n' + m.value;
+  location.href = 'mailto:' + CONFIG.EMAIL + '?subject=' + encodeURIComponent('درخواست مشاوره امنیت') + '&body=' + encodeURIComponent(body);
+  document.getElementById('leadMsg').classList.remove('hidden');
+});
 
-/* ---------- MASTER RENDER ---------- */
-function renderAll(){
-  const user = currentUser();
-  const navAuthArea = document.getElementById('navAuthArea');
-  const adminNavLink = document.getElementById('adminNavLink');
-  const ticketLoggedOut = document.getElementById('ticketLoggedOut');
-  const ticketForm = document.getElementById('ticketForm');
-  const dashLoggedOut = document.getElementById('dashLoggedOut');
-  const dashShell = document.getElementById('dashShell');
+/* سنجش گذرواژه */
+var COMMON = ['password','123456','12345678','qwerty','abc123','111111','iloveyou','admin','letmein','welcome','123456789','1234567890','000000','passw0rd'];
+document.getElementById('pw').addEventListener('input', function(){
+  var v = this.value, bar = document.getElementById('pwBar'), out = document.getElementById('pwOut');
+  if(!v){ bar.style.width = 0; out.textContent = 'منتظر ورودی…'; return; }
+  var pool = 0;
+  if(/[a-z]/.test(v)) pool += 26; if(/[A-Z]/.test(v)) pool += 26; if(/\d/.test(v)) pool += 10; if(/[^A-Za-z0-9]/.test(v)) pool += 33;
+  var bits = v.length * Math.log2(pool || 1);
+  var common = COMMON.some(function(c){ return v.toLowerCase().indexOf(c) !== -1; });
+  var rep = /(.)\1{2,}/.test(v) || /(012|123|234|345|456|567|678|789|abc|qwe)/i.test(v);
+  if(common) bits = Math.min(bits, 20); else if(rep) bits *= 0.7;
+  var secs = Math.pow(2, bits) / 1e10; /* فرض: ۱۰ میلیارد حدس در ثانیه */
+  var lvl = bits < 40 ? ['ضعیف','bad','#ff5470',25] : bits < 60 ? ['متوسط','warn','#ffb020',55] : bits < 80 ? ['خوب','ok','#33c98f',80] : ['عالی','ok','#00a870',100];
+  bar.style.width = lvl[3] + '%'; bar.style.background = lvl[2];
+  var t = secs < 1 ? 'کمتر از یک ثانیه' : secs < 3600 ? Math.round(secs/60 + .5) + ' دقیقه' : secs < 86400 ? Math.round(secs/3600) + ' ساعت' : secs < 3.15e7 ? Math.round(secs/86400) + ' روز' : secs < 3.15e9 ? Math.round(secs/3.15e7) + ' سال' : 'قرن‌ها';
+  var tips = [];
+  if(v.length < 12) tips.push('دست‌کم ۱۲ نویسه استفاده کنید.');
+  if(common) tips.push('شامل کلمهٔ رایج و لورفته است.');
+  if(rep) tips.push('از الگوهای تکراری یا ترتیبی پرهیز کنید.');
+  if(pool < 62) tips.push('حروف بزرگ، کوچک، عدد و نماد را ترکیب کنید.');
+  out.innerHTML = '<span class="tag ' + lvl[1] + '">' + lvl[0] + '</span> زمان تقریبی شکستن (حملهٔ آفلاین): ' + t +
+    (tips.length ? '<ul>' + tips.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' : '');
+});
 
-  if(user){
-    navAuthArea.innerHTML = `<span style="font-size:13px; color:var(--text-dim); align-self:center; margin-right:6px;">${escapeHtml(user.name)}</span><button class="btn btn-ghost" onclick="logout()">Log Out</button>`;
-    ticketLoggedOut.classList.add('hidden');
-    ticketForm.classList.remove('hidden');
-    dashLoggedOut.classList.add('hidden');
-    dashShell.classList.remove('hidden');
+/* بررسی لینک */
+document.getElementById('chk').addEventListener('click', function(){
+  var raw = document.getElementById('url').value.trim(), out = document.getElementById('urlOut');
+  if(!raw){ out.textContent = 'یک آدرس وارد کنید.'; return; }
+  var u; try{ u = new URL(/^[a-z]+:\/\//i.test(raw) ? raw : 'http://' + raw); }catch(x){ out.innerHTML = '<span class="tag bad">آدرس نامعتبر</span>'; return; }
+  var s = 0, r = [], h = u.hostname.toLowerCase();
+  if(u.protocol !== 'https:'){ s += 1; r.push('اتصال رمزنگاری‌شده (HTTPS) ندارد.'); }
+  if(/^\d{1,3}(\.\d{1,3}){3}$/.test(h)){ s += 3; r.push('به‌جای نام دامنه از آدرس IP استفاده شده است.'); }
+  if(raw.indexOf('@') !== -1){ s += 2; r.push('نماد @ در آدرس وجود دارد (برای پنهان‌کردن مقصد).'); }
+  if(h.indexOf('xn--') !== -1){ s += 3; r.push('دامنه با نویسه‌های یونیکد/پیونی‌کد است (احتمال جعل ظاهری).'); }
+  if(h.split('.').length > 4){ s += 2; r.push('تعداد زیردامنه‌ها غیرعادی است.'); }
+  if(/\.(zip|top|xyz|click|work|loan|gq|tk|ml|cf)$/.test(h)){ s += 1; r.push('پسوند دامنه در حملات پرتکرار است.'); }
+  if(/(bit\.ly|tinyurl|t\.co|goo\.gl|is\.gd|cutt\.ly)/.test(h)){ s += 2; r.push('لینک کوتاه‌شده است و مقصد واقعی پنهان است.'); }
+  if(/(login|verify|secure|update|account|wallet|password|bank|signin)/.test(u.pathname + h)){ s += 1; r.push('شامل واژه‌های رایج در صفحات فیشینگ است.'); }
+  if(raw.length > 100){ s += 1; r.push('آدرس بسیار طولانی است.'); }
+  if((h.match(/-/g) || []).length > 2){ s += 1; r.push('خط‌تیرهٔ زیاد در نام دامنه.'); }
+  var cls = s >= 5 ? ['بسیار مشکوک','bad'] : s >= 2 ? ['نیازمند احتیاط','warn'] : ['نشانهٔ مشکوک آشکاری یافت نشد','ok'];
+  out.innerHTML = '<span class="tag ' + cls[1] + '">' + cls[0] + '</span>' + (r.length ? '<ul>' + r.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' : '');
+});
+/* فرم مشاوره قیمت‌گذاری / قرارداد / سرمایه‌گذاری */
+document.getElementById('dealForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var t = dTopic.value;
+  var body = 'نام: ' + dName.value + '\nایمیل: ' + dEmail.value + '\nموضوع: ' + t + '\n\n' + dMsg.value;
+  location.href = 'mailto:' + CONFIG.EMAIL + '?subject=' + encodeURIComponent('درخواست ' + t) + '&body=' + encodeURIComponent(body);
+});
 
-    document.getElementById('dashAvatar').textContent = user.name.charAt(0).toUpperCase();
-    document.getElementById('dashName').textContent = user.name;
-    document.getElementById('dashPlan').textContent = user.plan + ' Plan';
-    document.getElementById('statMemberSince').textContent = new Date(user.joined).getFullYear();
-    document.getElementById('statPlan').textContent = user.plan;
-    document.getElementById('settingsName').value = user.name;
-    document.getElementById('settingsEmail').value = user.email;
-
-    const isAdmin = user.role === 'admin';
-    adminNavLink.classList.toggle('show', isAdmin);
-    document.getElementById('tabAdminUsers').classList.toggle('show', isAdmin);
-    document.getElementById('tabAdminTickets').classList.toggle('show', isAdmin);
-    document.getElementById('tabAdminCompose').classList.toggle('show', isAdmin);
-
-    if(isAdmin){ renderAdminUsers(); renderAdminTickets(); }
-  } else {
-    navAuthArea.innerHTML = `<button class="btn btn-ghost" onclick="openModal('login')">Login</button><button class="btn btn-solid" onclick="openModal('signup')">Sign Up</button>`;
-    ticketLoggedOut.classList.remove('hidden');
-    ticketForm.classList.add('hidden');
-    dashLoggedOut.classList.remove('hidden');
-    dashShell.classList.add('hidden');
-    adminNavLink.classList.remove('show');
-  }
-
-  renderMyTickets();
-  renderPosts();
-}
-
-renderAll();
+/* پیش‌نویس قرارداد */
+var PLANS = { basic: ['پایه','۱۴۹ دلار آمریکا (یک‌بار)','یک ارزیابی آسیب‌پذیری مشخص'], pro: ['رشد','۲۹۹ دلار آمریکا در ماه','ارزیابی ماهانه و پایش مستمر، قابل لغو با اطلاع ۳۰ روزه'], ent: ['کسب‌وکار','۷۹۹ دلار آمریکا در ماه','مشاورهٔ اختصاصی، پشتیبانی پاسخ به حادثه و کمک به انطباق، قابل لغو با اطلاع ۳۰ روزه'] };
+document.getElementById('cGen').addEventListener('click', function(){
+  var pl = PLANS[cPlan.value], a = cA.value.trim() || '[نام ارائه‌دهنده]', b = cB.value.trim() || '[نام مشتری]', sc = cScope.value.trim() || '[دامنه‌ها / سامانه‌ها]';
+  var txt = 'قرارداد ارائهٔ خدمات امنیت سایبری\n\n' +
+  'تاریخ: [تاریخ]\n\n' +
+  'ماده ۱ — طرفین\nارائه‌دهنده: ' + a + '\nمشتری: ' + b + '\n\n' +
+  'ماده ۲ — موضوع و دامنهٔ کار\nبستهٔ «' + pl[0] + '»: ' + pl[2] + '.\nسامانه‌های مشمول: ' + sc + '. هر مورد خارج از این فهرست مشمول قرارداد نیست.\n\n' +
+  'ماده ۳ — مجوز تست\nمشتری تأیید می‌کند مالک یا مجاز به اعطای دسترسی برای سامانه‌های بند ۲ است و به ارائه‌دهنده اجازهٔ ارزیابی امنیتی آن‌ها را می‌دهد. هیچ تستی خارج از این دامنه انجام نمی‌شود.\n\n' +
+  'ماده ۴ — حق‌الزحمه و پرداخت\nمبلغ: ' + pl[1] + '.\nشرایط پرداخت: ' + cPay.value + '.\n\n' +
+  'ماده ۵ — تحویل\nگزارش مکتوب شامل یافته‌ها، سطح ریسک و پیشنهاد اصلاح در مهلت [تعداد] روز کاری پس از پایان ارزیابی تحویل می‌شود.\n\n' +
+  'ماده ۶ — محرمانگی\nطرفین اطلاعات فنی و تجاری یکدیگر را محرمانه نگه می‌دارند و بدون رضایت کتبی افشا نمی‌کنند.\n\n' +
+  'ماده ۷ — محدودیت مسئولیت\nارائه‌دهنده تضمین نمی‌کند که پس از ارزیابی سامانه کاملاً بدون آسیب‌پذیری باشد. سقف مسئولیت ارائه‌دهنده برابر مبلغ دریافتی در [دورهٔ مورد توافق] است. مشتری پیش از تست مسئول تهیهٔ نسخهٔ پشتیبان است.\n\n' +
+  'ماده ۸ — فسخ\nهر یک از طرفین با اطلاع کتبی ۳۰ روزه می‌تواند قرارداد را فسخ کند؛ هزینهٔ خدمات انجام‌شده تا آن تاریخ قابل‌استرداد نیست.\n\n' +
+  'ماده ۹ — قانون حاکم و حل اختلاف\n[قانون و مرجع رسیدگی را با مشاور حقوقی تعیین کنید.]\n\n' +
+  'امضا ارائه‌دهنده: ________      امضا مشتری: ________';
+  var o = document.getElementById('cOut'); o.textContent = txt; o.classList.remove('hidden'); document.getElementById('cCopy').classList.remove('hidden');
+});
+document.getElementById('cCopy').addEventListener('click', function(){
+  var o = document.getElementById('cOut'), btn = this;
+  function done(){ btn.textContent = 'کپی شد ✓'; setTimeout(function(){ btn.textContent = 'کپی متن'; }, 1800); }
+  if(navigator.clipboard){ navigator.clipboard.writeText(o.textContent).then(done, function(){}); }
+  else { var r = document.createRange(); r.selectNodeContents(o); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); done(); }
+});
 </script>
 </body>
 </html>
