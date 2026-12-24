@@ -1,299 +1,281 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سایبرشیلد | مشاوره و ارزیابی امنیت سایبری</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
---bg:#f4f7fb;--panel:#fff;--raised:#eef3f9;--line:#d6e0ec;--text:#0f1b2d;--dim:#51647c;
---signal:#00855a;--signal-bg:rgba(0,133,90,.1);--amber:#a86500;--red:#c42846;--on-signal:#fff;
-color-scheme:light;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme: dark){
-:root:not([data-theme="light"]){
---bg:#0a0f18;--panel:#101826;--raised:#141f30;--line:#223148;--text:#dbe6f2;--dim:#8aa0b8;
---signal:#33ffb3;--signal-bg:rgba(51,255,179,.1);--amber:#ffb020;--red:#ff5470;--on-signal:#03110c;color-scheme:dark;}
-}
-:root[data-theme="dark"]{
---bg:#0a0f18;--panel:#101826;--raised:#141f30;--line:#223148;--text:#dbe6f2;--dim:#8aa0b8;
---signal:#33ffb3;--signal-bg:rgba(51,255,179,.1);--amber:#ffb020;--red:#ff5470;--on-signal:#03110c;color-scheme:dark;}
-html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));}
+<meta name="description" content="ارزیابی آسیب‌پذیری، مشاورهٔ امنیت سایبری و ابزارهای رایگان: سنجش گذرواژه، بررسی لینک، هش، Base64 و هدر HTTP.">
+<link rel="canonical" href="https://omidbcoderr.github.io/cybershield.ai/">
+<style>:root{--bg:#f3f6f8;--fg:#10222e;--box:#fff;--line:#c5d3dc;--accent:#006b75;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a22;--fg:#e3edf2;--box:#142631;--line:#2e4857;--accent:#5fd0d6}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;line-height:1.8;}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg);}
-a{color:inherit}
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{font-weight:800;display:flex;align-items:center;gap:10px}
-.brand i{width:10px;height:10px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px var(--signal)}
-.links{display:flex;gap:22px;font-size:14px}
-.links a{text-decoration:none;color:var(--dim)}.links a:hover{color:var(--signal)}
-.btn{font:inherit;font-weight:700;font-size:14px;border-radius:8px;padding:10px 18px;cursor:pointer;border:1px solid transparent;text-decoration:none;display:inline-block;text-align:center}
-.btn-solid{background:var(--signal);color:var(--on-signal)}
-.btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
-.btn-ghost:hover{border-color:var(--signal);color:var(--signal)}
-section{padding:72px 0}
-.eyebrow{color:var(--signal);font-size:13px;font-weight:700;letter-spacing:.5px;margin-bottom:8px}
-h1{font-size:clamp(28px,5vw,50px);line-height:1.35;margin:10px 0 16px;font-weight:800}
-h1 em{font-style:normal;color:var(--signal)}
-h2{font-size:28px;margin:0 0 8px}
-.lede{color:var(--dim);max-width:640px;font-size:17px}
-.acts{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-.head{margin-bottom:34px}.head p{color:var(--dim);margin:0;max-width:600px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
-.card h3{margin:10px 0 6px;font-size:17px}.card p{margin:0;color:var(--dim);font-size:14.5px}
-.card .ic{font-size:26px}
-.price{display:flex;flex-direction:column}
-.price.feat{border-color:var(--signal);box-shadow:0 0 0 1px var(--signal)}
-.tier{color:var(--signal);font-weight:700}
-.amt{font-size:34px;font-weight:800;margin:8px 0 14px}.amt small{font-size:13px;color:var(--dim);font-weight:400}
-.price ul{list-style:none;padding:0;margin:0 0 22px;flex:1}
-.price li{padding:7px 0;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
-.price li:first-child{border:0}.price li::before{content:"✓ ";color:var(--signal)}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-label{display:block;font-size:13px;color:var(--dim);margin:12px 0 6px}
-input,select,textarea{width:100%;font:inherit;font-size:15px;background:var(--raised);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-textarea{min-height:100px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--signal);outline-offset:1px}
-input[dir=ltr]{text-align:left}
-.bar{height:8px;border-radius:8px;background:var(--raised);margin:12px 0 6px;overflow:hidden}
-.bar b{display:block;height:100%;width:0;transition:width .25s,background .25s}
-.out{font-size:14px;margin-top:10px;color:var(--dim)}
-.out li{margin:4px 0}
-.tag{display:inline-block;padding:2px 12px;border-radius:20px;font-size:13px;font-weight:700}
-.ok{background:var(--signal-bg);color:var(--signal)}.warn{background:rgba(255,176,32,.15);color:var(--amber)}.bad{background:rgba(255,84,112,.15);color:var(--red)}
-.note{font-size:12.5px;color:var(--dim);margin-top:12px}
-.msg{margin-top:12px;font-size:14px;color:var(--signal)}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.steps div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;font-size:14.5px;color:var(--dim)}
-.steps div::before{counter-increment:s;content:counter(s);display:block;color:var(--signal);font-weight:800;font-size:22px}
-.steps b{display:block;color:var(--text)}
-footer{border-top:1px solid var(--line);padding:32px 0;color:var(--dim);font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.hidden{display:none}
-pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:13.5px;background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:14px;margin:12px 0 0;max-height:360px;overflow:auto;line-height:1.9}
-@media(max-width:860px){.grid,.tools,.steps{grid-template-columns:1fr}.links{display:none}section{padding:52px 0}}
-@media(max-width:480px){.acts .btn{width:100%}}
-</style>
-</head>
-<body>
-<header><nav class="wrap">
-<div class="brand"><i></i> سایبرشیلد</div>
-<div class="links"><a href="#tools">ابزار رایگان</a><a href="#services">خدمات</a><a href="#pricing">تعرفه‌ها</a><a href="#deal">قرارداد و سرمایه‌گذاری</a><a href="#process">روند کار</a><a href="#contact">تماس</a></div>
-<a class="btn btn-solid" href="#contact">درخواست مشاوره</a>
-</nav></header>
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 Vazirmatn,Tahoma,sans-serif}
+header,main{max-width:44rem;margin:auto;padding:1rem}
+header,nav{display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between}
+nav{justify-content:start}
+a{color:var(--accent)}
+section{border-top:2px solid var(--line);margin-top:2rem}
+label{display:block;margin-top:.5rem}
+textarea,input[type=file]{width:100%;background:var(--box);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:.6rem;font:inherit}
+textarea{min-height:6rem}
+button{font:inherit;margin:.5rem 0;padding:.4rem 1rem;border:1px solid var(--accent);background:var(--box);color:var(--fg);border-radius:6px;cursor:pointer}
+#opts button{display:block;width:100%;text-align:start}
+output{display:block;overflow-wrap:anywhere;white-space:pre-wrap}
 
-<section class="wrap" id="home">
-<div class="eyebrow">مشاوره و ارزیابی امنیت سایبری</div>
-<h1>امنیت کسب‌وکارتان را <em>پیش از نفوذ</em> بسنجید.</h1>
-<p class="lede">ارزیابی آسیب‌پذیری، بررسی امنیت وب‌سایت و زیرساخت، و طراحی برنامهٔ پاسخ به حادثه، همراه با گزارش شفاف و قابل‌اجرا برای تیم فنی و مدیران.</p>
-<div class="acts"><a class="btn btn-solid" href="#tools">استفادهٔ رایگان از ابزارها</a><a class="btn btn-ghost" href="#pricing">مشاهدهٔ تعرفه‌ها</a></div>
-</section>
+input:not([type=checkbox]),select{width:100%;background:var(--box);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:.5rem;font:inherit}
+.card{background:var(--box);border:1px solid var(--line);border-radius:8px;padding:0 1rem 1rem;margin:1rem 0}
+:root{--bg:#eef2fb;--fg:#111a33;--box:#fff;--line:#d3dbef;--accent:#3346d3;--hero:#131c4a;--mint:#5ef2c2}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1027;--fg:#e8ecff;--box:#141b3d;--line:#2a356b;--accent:#8c9bff;--hero:#182259}}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+header,main{max-width:66rem}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 80%,transparent);align-items:center}
+header b{font-size:1.3rem}
+a{text-underline-offset:4px}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:2rem;background:var(--hero);color:#fff;border-radius:28px;padding:clamp(1.5rem,5vw,3.5rem);margin:1rem 0}
+.hero h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.45;margin:0}
+.hero a{display:inline-block;background:var(--mint);color:#08122e;padding:.6rem 1.4rem;border-radius:99px;text-decoration:none;font-weight:700;transition:transform .2s}
+.hero a:hover{transform:translateY(-3px)}
+.hero svg{width:100%;max-width:15rem;margin:auto;fill:none;stroke:var(--mint);stroke-width:2}
+.draw{stroke-dasharray:600;animation:draw 2s ease both}
+.scan{animation:scan 3s ease-in-out infinite alternate}
+@keyframes draw{from{stroke-dashoffset:600}}
+@keyframes scan{from{transform:translateY(-55px)}to{transform:translateY(55px)}}
+section{border:0;margin-top:4rem}
+h2{font-size:1.7rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.grid>div,.card,form,#challenge,#hash,#b64,#headers,#check{background:var(--box);border:1px solid var(--line);border-radius:18px;padding:.5rem 1.25rem 1.25rem}
+.card{margin:0;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 16px 32px #1a237e26}
+#challenge,#hash,#b64,#headers,#check{margin-top:1rem}
+textarea,input:not([type=checkbox]),select{background:var(--bg)!important;border-radius:10px!important;transition:box-shadow .2s}
+:is(textarea,input,select):focus{outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent)}
+button{background:var(--accent);color:var(--bg);border-radius:10px;font-weight:700;transition:transform .15s,filter .2s}
+button:hover{filter:brightness(1.1);transform:translateY(-2px)}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.6;transform:none}
+meter,progress{width:100%;height:.6rem;accent-color:var(--accent)}
+.hide{opacity:0;translate:0 24px}
+.reveal{transition:opacity .6s,translate .6s,transform .25s}
+@media(max-width:40rem){.hero{grid-template-columns:1fr}.hero svg{max-width:9rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-<section class="wrap" id="tools">
-<div class="head"><div class="eyebrow">ابزارهای رایگان</div><h2>همین حالا امتحان کنید</h2><p>هر دو ابزار کاملاً داخل مرورگر شما اجرا می‌شوند و هیچ داده‌ای ارسال یا ذخیره نمی‌شود.</p></div>
-<div class="tools">
-<div class="panel">
-<h3 style="margin-top:0">سنجش قدرت گذرواژه</h3>
-<label for="pw">گذرواژه</label>
-<input id="pw" type="password" dir="ltr" autocomplete="off" placeholder="یک گذرواژه تایپ کنید">
-<div class="bar"><b id="pwBar"></b></div>
-<div id="pwOut" class="out">منتظر ورودی…</div>
-</div>
-<div class="panel">
-<h3 style="margin-top:0">بررسی مشکوک‌بودن لینک (فیشینگ)</h3>
-<label for="url">آدرس لینک</label>
-<input id="url" type="text" dir="ltr" placeholder="https://example.com/login">
-<div style="margin-top:12px"><button class="btn btn-solid" id="chk" type="button">بررسی کن</button></div>
-<div id="urlOut" class="out"></div>
-<div class="note">این بررسی فقط بر پایهٔ نشانه‌های ظاهری آدرس است و جایگزین ابزار تخصصی نیست.</div>
-</div>
-</div>
-</section>
+body{background:radial-gradient(circle at 10% 10%,#5468ff55,transparent 40%),radial-gradient(circle at 90% 45%,#19d3b044,transparent 40%),radial-gradient(circle at 25% 90%,#a455ff40,transparent 40%),var(--bg);background-attachment:fixed}
+.grid>div,.card,form,#challenge,#hash,#b64,#headers,#check,#method details,header{background:color-mix(in srgb,var(--box) 55%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
+.hero{background:linear-gradient(135deg,#131c4ae6,#24358fcc);border:1px solid #ffffff30;box-shadow:0 24px 60px #131c4a40}
+button,.card>a,.hero a{position:relative;overflow:hidden;display:inline-block;border:1px solid #ffffff55;border-radius:99px;padding:.6rem 1.5rem;background:linear-gradient(110deg,#3346d3,#7440d6);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 20px #4a43d455;transition:transform .2s,box-shadow .2s}
+.hero a{background:var(--mint);color:#08122e}
+button::after,.card>a::after,.hero a::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff70 50%,transparent 65%);transform:translateX(-110%);transition:transform .6s}
+button:hover::after,.card>a:hover::after,.hero a:hover::after{transform:translateX(110%)}
+button:hover,.card>a:hover{transform:translateY(-3px);box-shadow:0 14px 28px #4a43d477}
+#opts button{background:color-mix(in srgb,var(--box) 70%,transparent);color:var(--fg);border-color:var(--line);border-radius:14px;box-shadow:none}
+:is(a,button):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#method details{border-radius:14px;padding:.8rem 1.2rem;margin:.6rem 0}
+summary{cursor:pointer;font-weight:700}
 
-<section class="wrap" id="services">
-<div class="head"><div class="eyebrow">خدمات</div><h2>آنچه ارائه می‌دهیم</h2></div>
-<div class="grid">
-<div class="card"><div class="ic">🔍</div><h3>ارزیابی آسیب‌پذیری</h3><p>شناسایی ضعف‌های وب‌سایت و سرویس‌ها، اولویت‌بندی بر اساس ریسک و ارائهٔ راهکار رفع.</p></div>
-<div class="card"><div class="ic">☁️</div><h3>معماری امنیت ابری</h3><p>بازبینی تنظیمات ابری، مدیریت دسترسی و طراحی بر پایهٔ اصل «عدم اعتماد پیش‌فرض».</p></div>
-<div class="card"><div class="ic">🚨</div><h3>برنامهٔ پاسخ به حادثه</h3><p>تدوین سناریوها و دستورالعمل‌های واکنش و تمرین میزی برای تیم شما.</p></div>
-</div>
-</section>
+nav{gap:.6rem;margin:1rem 0}
+nav a{padding:.45rem 1.1rem;border-radius:99px;text-decoration:none;font-weight:700;color:var(--fg);background:color-mix(in srgb,var(--box) 60%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);backdrop-filter:blur(12px);box-shadow:0 4px 12px #3346d31f;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+nav a:hover,nav a:focus-visible{background:linear-gradient(110deg,#3346d3,#7440d6);color:#fff;transform:translateY(-3px);box-shadow:0 10px 22px #4a43d466}
+nav a:active{transform:scale(.96)}
+header{border-radius:99px;padding:.6rem 1.2rem;top:.5rem}
+header a{padding:.4rem 1.2rem;border-radius:99px;background:linear-gradient(110deg,#3346d3,#7440d6);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 6px 16px #4a43d455;transition:transform .2s}
+header a:hover{transform:translateY(-2px)}
+.brand{display:flex;align-items:center;gap:.5rem}
+</style></head><body>
+<header><b class="brand"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><defs><linearGradient id="lg" x2="1" y2="1"><stop stop-color="#3346d3"/><stop offset="1" stop-color="#7440d6"/></linearGradient></defs><path fill="url(#lg)" d="M12 1 21 4.5V11c0 6-4 10-9 12-5-2-9-6-9-12V4.5Z"/><path fill="none" stroke="#5ef2c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.5 11.5 3 3 6-6"/></svg>سایبرشیلد</b><a href="#contact">درخواست مشاوره</a></header><main>
+<nav><a href="#tools">ابزار رایگان</a><a href="#services">خدمات</a><a href="#method">روش ارزیابی</a><a href="#pricing">تعرفه‌ها</a><a href="#deal">قرارداد و سرمایه‌گذاری</a><a href="#process">روند کار</a><a href="#contact">تماس</a></nav>
+<div class="hero"><div><h1>امنیت کسب‌وکارتان را پیش از نفوذ بسنجید.</h1>
+<p>ارزیابی آسیب‌پذیری، بررسی امنیت وب‌سایت و زیرساخت، و طراحی برنامهٔ پاسخ به حادثه، همراه با گزارش شفاف و قابل‌اجرا برای تیم فنی و مدیران.</p>
+<a href="#contact">درخواست مشاوره</a></div><svg viewBox="0 0 200 220" aria-hidden="true"><path class="draw" d="M100 10 180 40V105C180 160 145 192 100 210 55 192 20 160 20 105V40Z"/><path class="draw" d="m65 108 25 25 47-50"/><path class="scan" d="M35 110H165" opacity=".6"/></svg></div><section id="tools"><h2>ابزارهای رایگان</h2><p>ابزارها داخل مرورگر شما اجرا می‌شوند و داده‌ای به سرور ارسال نمی‌شود.</p>
+<nav><a href="#challenge">چالش روز</a><a href="#hash">هش</a><a href="#b64">Base64</a><a href="#headers">هدر HTTP</a><a href="#check">چک‌لیست</a></nav>
+<h3>سنجش قدرت گذرواژه</h3><label for="pw">گذرواژه</label><input type="password" id="pw" autocomplete="off"><meter id="pwbar" max="3" low="2" optimum="3" value="0"></meter><p id="pwout">منتظر ورودی…</p>
+<h3>بررسی مشکوک‌بودن لینک (فیشینگ)</h3><label for="url">آدرس لینک</label><input id="url" dir="ltr"><button id="ubtn">بررسی کن</button><p id="uout"></p>
+<p>این بررسی فقط بر پایهٔ نشانه‌های ظاهری آدرس است و جایگزین ابزار تخصصی نیست.</p></section>
+<section id="challenge"><h2>چالش روزانه</h2>
+<p id="stats"></p><p id="q"></p><div id="opts"></div><p id="explain" aria-live="polite"></p></section>
 
-<section class="wrap" id="pricing">
-<div class="head"><div class="eyebrow">تعرفه‌ها</div><h2>بسته‌های شفاف</h2><p>مناسب فروشگاه‌ها و کسب‌وکارهای کوچک؛ بدون قرارداد بلندمدت و با امکان لغو هر ماه. مبالغ به دلار آمریکا است و دامنهٔ کار پیش از شروع مکتوب می‌شود.</p></div>
-<div class="grid">
-<div class="card price"><div class="tier">پایه</div><div class="amt">$149 <small>/ یک‌بار</small></div>
-<ul><li>اسکن آسیب‌پذیری وب‌سایت (یک دامنه)</li><li>گزارش ساده و قابل‌فهم برای غیرفنی‌ها</li><li>فهرست اولویت‌دار اصلاحات</li><li>پشتیبانی ایمیلی</li></ul>
-<a class="btn btn-ghost buy" data-plan="basic" href="#contact">سفارش</a></div>
-<div class="card price feat"><div class="tier">رشد</div><div class="amt">$299 <small>/ ماه</small></div>
-<ul><li>ارزیابی ماهانه تا ۳ دامنه</li><li>پایش و هشدار مستمر</li><li>راهنمایی آموزشی برای کارکنان</li><li>پشتیبانی اولویت‌دار</li></ul>
-<a class="btn btn-solid buy" data-plan="pro" href="#contact">سفارش</a></div>
-<div class="card price"><div class="tier">کسب‌وکار</div><div class="amt">$799 <small>/ ماه</small></div>
-<ul><li>ساعات مشاورهٔ اختصاصی ماهانه</li><li>برنامه و پشتیبانی پاسخ به حادثه</li><li>کمک به انطباق (Compliance)</li><li>دامنه‌های بیشتر با توافق</li></ul>
-<a class="btn btn-ghost buy" data-plan="ent" href="#contact">سفارش</a></div>
-</div>
-</section>
+<section id="hash"><h2>تولید هش SHA-256</h2>
+<label for="htext">متن</label><textarea id="htext" dir="auto"></textarea>
+<label for="hfile">یا یک فایل (حداکثر ۱۰۰ مگابایت)</label><input type="file" id="hfile">
+<button id="hbtn">تولید هش</button><output id="hout" dir="ltr"></output></section>
 
-<section class="wrap" id="process">
-<div class="head"><div class="eyebrow">روند کار</div><h2>از درخواست تا گزارش</h2></div>
-<div class="steps">
-<div><b>درخواست</b>فرم زیر را پر می‌کنید.</div>
-<div><b>توافق دامنه</b>محدودهٔ کار و مجوز تست مکتوب می‌شود.</div>
-<div><b>ارزیابی</b>بررسی فنی انجام می‌شود.</div>
-<div><b>گزارش</b>یافته‌ها و راهکارها تحویل می‌شود.</div>
-</div>
-</section>
+<section id="b64"><h2>Base64</h2>
+<p>Base64 رمزنگاری نیست و هر کسی می‌تواند آن را برگرداند.</p>
+<label for="btext">ورودی</label><textarea id="btext" dir="auto"></textarea>
+<button id="enc">کدگذاری</button> <button id="dec">بازگشایی</button><output id="bout" dir="auto"></output></section>
 
-<section class="wrap" id="deal">
-<div class="head"><div class="eyebrow">قرارداد و سرمایه‌گذاری</div><h2>مشاورهٔ قیمت‌گذاری، قرارداد و همکاری مالی</h2><p>برای هر کدام فرم جداگانه‌ای هست؛ پیش‌نویس قرارداد را می‌توانید همین‌جا بسازید.</p></div>
-<div class="tools">
-<form class="panel" id="dealForm">
-<h3 style="margin-top:0">درخواست مشاوره</h3>
-<label for="dTopic">موضوع</label>
-<select id="dTopic"><option value="قیمت‌گذاری">مشاورهٔ قیمت‌گذاری خدمات</option><option value="قرارداد">قرارداد خدمات (بررسی یا تنظیم)</option><option value="سرمایه‌گذاری">سرمایه‌گذاری و همکاری مالی</option></select>
-<label for="dName">نام / شرکت</label><input id="dName" required>
-<label for="dEmail">ایمیل</label><input id="dEmail" type="email" dir="ltr" required>
-<label for="dMsg">توضیحات (اندازهٔ کسب‌وکار، بودجه، هدف)</label><textarea id="dMsg" required></textarea>
-<div style="margin-top:16px"><button class="btn btn-solid" type="submit">ارسال درخواست</button></div>
-<div class="note">سرمایه‌گذاری فقط پس از بررسی و توافق مکتوب انجام می‌شود و هیچ بازدهی تضمین نمی‌شود.</div>
-</form>
-<div class="panel">
-<h3 style="margin-top:0">ساخت پیش‌نویس قرارداد خدمات</h3>
-<label for="cA">نام ارائه‌دهنده</label><input id="cA" placeholder="نام شما یا شرکت">
-<label for="cB">نام مشتری</label><input id="cB">
-<label for="cPlan">بسته</label>
-<select id="cPlan"><option value="basic">پایه — $149 یک‌بار</option><option value="pro">رشد — $299/ماه</option><option value="ent">کسب‌وکار — $799/ماه</option></select>
-<label for="cScope">دامنه‌ها / سامانه‌های مشمول</label><input id="cScope" dir="ltr" placeholder="example.com">
-<label for="cPay">شرایط پرداخت</label>
-<select id="cPay"><option value="۵۰٪ پیش از شروع و ۵۰٪ هنگام تحویل گزارش">۵۰٪ پیش‌پرداخت، ۵۰٪ تحویل</option><option value="پرداخت کامل پیش از شروع">پرداخت کامل پیش از شروع</option><option value="ماهانه و پیش از آغاز هر دوره">ماهانه، پیش از هر دوره</option></select>
-<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-solid" id="cGen" type="button">ساخت پیش‌نویس</button><button class="btn btn-ghost hidden" id="cCopy" type="button">کپی متن</button></div>
-<pre class="hidden" id="cOut"></pre>
-<div class="note">این فقط یک الگوی عمومی است، نه مشاورهٔ حقوقی. پیش از امضا حتماً وکیل یا مشاور حقوقی در کشور خودتان آن را بررسی کند.</div>
-</div>
-</div>
-</section>
+<section id="headers"><h2>تحلیل هدرهای HTTP</h2>
+<p>خروجی <code dir="ltr">curl -I https://example.com</code> را اینجا بچسبانید. فقط حضور و چند مقدار پایه بررسی می‌شود.</p>
+<label for="raw">هدرها</label><textarea id="raw" dir="ltr"></textarea>
+<button id="abtn">تحلیل هدرها</button><ul id="aout"></ul></section>
 
-<section class="wrap" id="contact">
-<div class="head"><div class="eyebrow">تماس</div><h2>درخواست مشاوره</h2><p>توضیح کوتاهی بنویسید؛ در اسرع وقت پاسخ می‌دهیم.</p></div>
-<form class="panel" id="lead" style="max-width:640px">
-<label for="n">نام</label><input id="n" required>
-<label for="e">ایمیل</label><input id="e" type="email" dir="ltr" required>
-<label for="p">بسته</label>
-<select id="p"><option value="basic">پایه — $149 یک‌بار</option><option value="pro">رشد — $299/ماه</option><option value="ent">کسب‌وکار — $799/ماه</option><option value="other">نیاز دیگر</option></select>
-<label for="m">توضیحات</label><textarea id="m" required></textarea>
-<div style="margin-top:16px"><button class="btn btn-solid" type="submit">ارسال درخواست</button></div>
-<div class="msg hidden" id="leadMsg">برنامهٔ ایمیل شما باز شد؛ پیام را ارسال کنید.</div>
-</form>
-</section>
+<section id="check"><h2>چک‌لیست امنیت وب‌سایت</h2><p id="progress"></p><progress id="pbar" max="7" value="0"></progress><div id="list"></div></section>
 
-<footer><div class="wrap"><div>© ۲۰۲۶ سایبرشیلد. همهٔ حقوق محفوظ است.</div><div>طراحی و توسعه: omidbcoderr</div></div></footer>
-
+<section id="services"><h2>خدمات</h2>
+<div class="grid"><div><h3>ارزیابی آسیب‌پذیری</h3><p>شناسایی ضعف‌های وب‌سایت و سرویس‌ها، اولویت‌بندی بر اساس ریسک و ارائهٔ راهکار رفع.</p></div>
+<div><h3>معماری امنیت ابری</h3><p>بازبینی تنظیمات ابری، مدیریت دسترسی و طراحی بر پایهٔ اصل «عدم اعتماد پیش‌فرض».</p></div>
+<div><h3>برنامهٔ پاسخ به حادثه</h3><p>تدوین سناریوها و دستورالعمل‌های واکنش و تمرین میزی برای تیم شما.</p></div></div></section>
+<section id="method"><h2>روش ارزیابی</h2><details><summary>دامنهٔ کار و مجوز</summary><p>پیش از هر آزمون، دامنه‌ها، زمان‌بندی، روش‌های مجاز و راه تماس اضطراری مکتوب می‌شود.</p></details><details><summary>چارچوب ارزیابی وب</summary><p>مرجع بررسی‌ها OWASP Web Security Testing Guide و دسته‌بندی OWASP Top 10 است: کنترل دسترسی، تزریق، احراز هویت، پیکربندی نادرست و وابستگی‌های آسیب‌پذیر.</p></details><details><summary>رتبه‌بندی ریسک</summary><p>شدت فنی هر یافته با CVSS سنجیده و همراه با اثر آن بر کسب‌وکار اولویت‌بندی می‌شود.</p></details><details><summary>محتوای گزارش</summary><p>خلاصهٔ مدیریتی، شرح هر یافته، شواهد، مراحل بازتولید، شدت و راهکار رفع.</p></details></section>
+<section id="pricing"><h2>بسته‌های شفاف</h2><p>مناسب فروشگاه‌ها و کسب‌وکارهای کوچک؛ بدون قرارداد بلندمدت و با امکان لغو هر ماه. مبالغ به دلار آمریکا است و دامنهٔ کار پیش از شروع مکتوب می‌شود.</p>
+<div class="grid"><div class="card"><h3>پایه</h3><b>$149 / یک‌بار</b><ul><li>اسکن آسیب‌پذیری وب‌سایت (یک دامنه)</li><li>گزارش ساده و قابل‌فهم برای غیرفنی‌ها</li><li>فهرست اولویت‌دار اصلاحات</li><li>پشتیبانی ایمیلی</li></ul><a href="#contact">سفارش</a></div>
+<div class="card"><h3>رشد</h3><b>$299 / ماه</b><ul><li>ارزیابی ماهانه تا ۳ دامنه</li><li>پایش و هشدار مستمر</li><li>راهنمایی آموزشی برای کارکنان</li><li>پشتیبانی اولویت‌دار</li></ul><a href="#contact">سفارش</a></div>
+<div class="card"><h3>کسب‌وکار</h3><b>$799 / ماه</b><ul><li>ساعات مشاورهٔ اختصاصی ماهانه</li><li>برنامه و پشتیبانی پاسخ به حادثه</li><li>کمک به انطباق (Compliance)</li><li>دامنه‌های بیشتر با توافق</li></ul><a href="#contact">سفارش</a></div></div></section>
+<section id="process"><h2>از درخواست تا گزارش</h2><ol><li>درخواست: فرم را پر می‌کنید.</li><li>توافق دامنه: محدودهٔ کار و مجوز تست مکتوب می‌شود.</li><li>ارزیابی: بررسی فنی انجام می‌شود.</li><li>گزارش: یافته‌ها و راهکارها تحویل می‌شود.</li></ol></section>
+<section id="deal"><h2>مشاورهٔ قیمت‌گذاری، قرارداد و همکاری مالی</h2>
+<form data-subject="درخواست مشاوره"><label>موضوع<select name="موضوع"><option>مشاورهٔ قیمت‌گذاری خدمات</option><option>قرارداد خدمات (بررسی یا تنظیم)</option><option>سرمایه‌گذاری و همکاری مالی</option></select></label>
+<label>نام / شرکت<input name="نام" required></label><label>ایمیل<input type="email" name="ایمیل" required></label><label>توضیحات (اندازهٔ کسب‌وکار، بودجه، هدف)<textarea name="توضیحات"></textarea></label><button>ارسال درخواست</button><output></output></form>
+<p>سرمایه‌گذاری فقط پس از بررسی و توافق مکتوب انجام می‌شود و هیچ بازدهی تضمین نمی‌شود.</p>
+<h3>ساخت پیش‌نویس قرارداد خدمات</h3>
+<label>نام ارائه‌دهنده<input id="c1"></label><label>نام مشتری<input id="c2"></label><label>بسته<select id="c3"><option>پایه — $149 یک‌بار</option><option>رشد — $299/ماه</option><option>کسب‌وکار — $799/ماه</option></select></label><label>دامنه‌ها / سامانه‌های مشمول<input id="c4"></label>
+<label>شرایط پرداخت<select id="c5"><option>۵۰٪ پیش‌پرداخت، ۵۰٪ تحویل</option><option>پرداخت کامل پیش از شروع</option><option>ماهانه، پیش از هر دوره</option></select></label>
+<button id="make">ساخت پیش‌نویس</button> <button id="copy">کپی متن</button><output id="contract"></output>
+<p>این فقط یک الگوی عمومی است، نه مشاورهٔ حقوقی. پیش از امضا حتماً وکیل یا مشاور حقوقی آن را بررسی کند.</p></section>
+<section id="contact"><h2>درخواست مشاوره</h2><p>توضیح کوتاهی بنویسید.</p>
+<form data-subject="تماس از سایت"><label>نام<input name="نام" required></label><label>ایمیل<input type="email" name="ایمیل" required></label><label>بسته<select name="بسته"><option>پایه — $149 یک‌بار</option><option>رشد — $299/ماه</option><option>کسب‌وکار — $799/ماه</option><option>نیاز دیگر</option></select></label><label>توضیحات<textarea name="توضیحات"></textarea></label><button>ارسال درخواست</button><output></output></form></section>
+<footer><p>© ۲۰۲۶ سایبرشیلد. همهٔ حقوق محفوظ است.</p></footer></main>
 <script>
-/* ===== تنظیمات: این مقادیر را قبل از انتشار پر کنید ===== */
-var CONFIG = {
-  EMAIL: "thoughts.of.past777@gmail.com",           // ایمیل دریافت درخواست‌ها
-  PAY: { basic: "", pro: "", ent: "" } // لینک پرداخت (مثلاً Stripe Payment Link)
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
 
-/* لینک پرداخت: اگر پر شده باشد دکمه مستقیم به پرداخت می‌رود */
-document.querySelectorAll('.buy').forEach(function(a){
-  var l = CONFIG.PAY[a.dataset.plan];
-  if(l){ a.href = l; a.target = "_blank"; a.rel = "noopener"; }
-  else a.addEventListener('click', function(){ document.getElementById('p').value = a.dataset.plan; });
-});
+$('hbtn').onclick = async () => {
+  const f = $('hfile').files[0];
+  if (f && f.size > 100 * 1024 * 1024) return $('hout').value = 'فایل بزرگ‌تر از ۱۰۰ مگابایت است.';
+  try {
+    const data = f ? await f.arrayBuffer() : new TextEncoder().encode($('htext').value);
+    const hash = await crypto.subtle.digest('SHA-256', data);
+    $('hout').value = (f ? f.name : 'متن') + ':\n' +
+      [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
+  } catch { $('hout').value = 'تولید هش ممکن نشد. صفحه باید با HTTPS باز شود.'; }
+};
 
-/* فرم تماس */
-document.getElementById('lead').addEventListener('submit', function(ev){
-  ev.preventDefault();
-  var p = document.getElementById('p');
-  var body = 'نام: ' + n.value + '\nایمیل: ' + e.value + '\nبسته: ' + p.options[p.selectedIndex].text + '\n\n' + m.value;
-  location.href = 'mailto:' + CONFIG.EMAIL + '?subject=' + encodeURIComponent('درخواست مشاوره امنیت') + '&body=' + encodeURIComponent(body);
-  document.getElementById('leadMsg').classList.remove('hidden');
-});
+$('enc').onclick = () => {
+  let s = '';
+  for (const b of new TextEncoder().encode($('btext').value)) s += String.fromCharCode(b);
+  $('bout').value = btoa(s);
+};
+$('dec').onclick = () => {
+  try {
+    const bytes = Uint8Array.from(atob($('btext').value.trim()), c => c.charCodeAt(0));
+    $('bout').value = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch { $('bout').value = 'ورودی، متن Base64 معتبر (UTF-8) نیست.'; }
+};
 
-/* سنجش گذرواژه */
-var COMMON = ['password','123456','12345678','qwerty','abc123','111111','iloveyou','admin','letmein','welcome','123456789','1234567890','000000','passw0rd'];
-document.getElementById('pw').addEventListener('input', function(){
-  var v = this.value, bar = document.getElementById('pwBar'), out = document.getElementById('pwOut');
-  if(!v){ bar.style.width = 0; out.textContent = 'منتظر ورودی…'; return; }
-  var pool = 0;
-  if(/[a-z]/.test(v)) pool += 26; if(/[A-Z]/.test(v)) pool += 26; if(/\d/.test(v)) pool += 10; if(/[^A-Za-z0-9]/.test(v)) pool += 33;
-  var bits = v.length * Math.log2(pool || 1);
-  var common = COMMON.some(function(c){ return v.toLowerCase().indexOf(c) !== -1; });
-  var rep = /(.)\1{2,}/.test(v) || /(012|123|234|345|456|567|678|789|abc|qwe)/i.test(v);
-  if(common) bits = Math.min(bits, 20); else if(rep) bits *= 0.7;
-  var secs = Math.pow(2, bits) / 1e10; /* فرض: ۱۰ میلیارد حدس در ثانیه */
-  var lvl = bits < 40 ? ['ضعیف','bad','#ff5470',25] : bits < 60 ? ['متوسط','warn','#ffb020',55] : bits < 80 ? ['خوب','ok','#33c98f',80] : ['عالی','ok','#00a870',100];
-  bar.style.width = lvl[3] + '%'; bar.style.background = lvl[2];
-  var t = secs < 1 ? 'کمتر از یک ثانیه' : secs < 3600 ? Math.round(secs/60 + .5) + ' دقیقه' : secs < 86400 ? Math.round(secs/3600) + ' ساعت' : secs < 3.15e7 ? Math.round(secs/86400) + ' روز' : secs < 3.15e9 ? Math.round(secs/3.15e7) + ' سال' : 'قرن‌ها';
-  var tips = [];
-  if(v.length < 12) tips.push('دست‌کم ۱۲ نویسه استفاده کنید.');
-  if(common) tips.push('شامل کلمهٔ رایج و لورفته است.');
-  if(rep) tips.push('از الگوهای تکراری یا ترتیبی پرهیز کنید.');
-  if(pool < 62) tips.push('حروف بزرگ، کوچک، عدد و نماد را ترکیب کنید.');
-  out.innerHTML = '<span class="tag ' + lvl[1] + '">' + lvl[0] + '</span> زمان تقریبی شکستن (حملهٔ آفلاین): ' + t +
-    (tips.length ? '<ul>' + tips.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' : '');
-});
+const rules = [
+  ['strict-transport-security', v => /max-age=[1-9]/.test(v)],
+  ['content-security-policy', v => !/unsafe-(inline|eval)/.test(v)],
+  ['x-content-type-options', v => v === 'nosniff'],
+  ['x-frame-options', v => /^(deny|sameorigin)$/.test(v)],
+  ['referrer-policy', v => !/unsafe-url/.test(v)],
+  ['permissions-policy', v => v.length > 0]
+];
+$('abtn').onclick = () => {
+  const h = {};
+  for (const line of $('raw').value.split('\n')) {
+    const i = line.indexOf(':');
+    if (i > 0) h[line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim().toLowerCase();
+  }
+  const rows = Object.keys(h).length ? rules.map(([name, ok]) =>
+    name + ': ' + (!(name in h) ? '❌ وجود ندارد' : ok(h[name]) ? '✅ موجود' : '⚠️ مقدار را بازبینی کنید'))
+    : ['هدری پیدا نشد.'];
+  $('aout').replaceChildren(...rows.map(t => Object.assign(document.createElement('li'), { textContent: t, dir: 'auto' })));
+};
 
-/* بررسی لینک */
-document.getElementById('chk').addEventListener('click', function(){
-  var raw = document.getElementById('url').value.trim(), out = document.getElementById('urlOut');
-  if(!raw){ out.textContent = 'یک آدرس وارد کنید.'; return; }
-  var u; try{ u = new URL(/^[a-z]+:\/\//i.test(raw) ? raw : 'http://' + raw); }catch(x){ out.innerHTML = '<span class="tag bad">آدرس نامعتبر</span>'; return; }
-  var s = 0, r = [], h = u.hostname.toLowerCase();
-  if(u.protocol !== 'https:'){ s += 1; r.push('اتصال رمزنگاری‌شده (HTTPS) ندارد.'); }
-  if(/^\d{1,3}(\.\d{1,3}){3}$/.test(h)){ s += 3; r.push('به‌جای نام دامنه از آدرس IP استفاده شده است.'); }
-  if(raw.indexOf('@') !== -1){ s += 2; r.push('نماد @ در آدرس وجود دارد (برای پنهان‌کردن مقصد).'); }
-  if(h.indexOf('xn--') !== -1){ s += 3; r.push('دامنه با نویسه‌های یونیکد/پیونی‌کد است (احتمال جعل ظاهری).'); }
-  if(h.split('.').length > 4){ s += 2; r.push('تعداد زیردامنه‌ها غیرعادی است.'); }
-  if(/\.(zip|top|xyz|click|work|loan|gq|tk|ml|cf)$/.test(h)){ s += 1; r.push('پسوند دامنه در حملات پرتکرار است.'); }
-  if(/(bit\.ly|tinyurl|t\.co|goo\.gl|is\.gd|cutt\.ly)/.test(h)){ s += 2; r.push('لینک کوتاه‌شده است و مقصد واقعی پنهان است.'); }
-  if(/(login|verify|secure|update|account|wallet|password|bank|signin)/.test(u.pathname + h)){ s += 1; r.push('شامل واژه‌های رایج در صفحات فیشینگ است.'); }
-  if(raw.length > 100){ s += 1; r.push('آدرس بسیار طولانی است.'); }
-  if((h.match(/-/g) || []).length > 2){ s += 1; r.push('خط‌تیرهٔ زیاد در نام دامنه.'); }
-  var cls = s >= 5 ? ['بسیار مشکوک','bad'] : s >= 2 ? ['نیازمند احتیاط','warn'] : ['نشانهٔ مشکوک آشکاری یافت نشد','ok'];
-  out.innerHTML = '<span class="tag ' + cls[1] + '">' + cls[0] + '</span>' + (r.length ? '<ul>' + r.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' : '');
+const items = ['HTTPS روی همهٔ صفحات فعال است', 'ورود مدیران با احراز هویت دومرحله‌ای است',
+  'نرم‌افزار و افزونه‌ها به‌روز هستند', 'پشتیبان‌گیری منظم و بازیابی آن آزمایش شده است',
+  'دسترسی‌ها حداقلی هستند', 'کلیدها و رمزها در مخزن کد نیستند', 'لاگ‌ها ثبت و بررسی می‌شوند'];
+const done = store.get('cs-check', []);
+const progress = () => $('progress').textContent =
+  `${done.filter(Boolean).length.toLocaleString('fa')} از ${items.length.toLocaleString('fa')} مورد انجام شده`;
+items.forEach((text, i) => {
+  const label = document.createElement('label');
+  const box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: !!done[i] });
+  box.onchange = () => { done[i] = box.checked; store.set('cs-check', done); progress(); };
+  label.append(box, ' ' + text);
+  $('list').append(label);
 });
-/* فرم مشاوره قیمت‌گذاری / قرارداد / سرمایه‌گذاری */
-document.getElementById('dealForm').addEventListener('submit', function(ev){
-  ev.preventDefault();
-  var t = dTopic.value;
-  var body = 'نام: ' + dName.value + '\nایمیل: ' + dEmail.value + '\nموضوع: ' + t + '\n\n' + dMsg.value;
-  location.href = 'mailto:' + CONFIG.EMAIL + '?subject=' + encodeURIComponent('درخواست ' + t) + '&body=' + encodeURIComponent(body);
+progress();
+// [موضوع و سطح، پرسش، گزینه‌ها (اولی درست است)، توضیح]
+const bank = [
+ ['فیشینگ، آسان','ایمیلی فوری رمز شما را می‌خواهد. چه می‌کنید؟',['از مسیر رسمی خودم وارد سایت می‌شوم','روی لینک ایمیل کلیک می‌کنم','رمز را پاسخ می‌دهم'],'فوریت ساختگی از نشانه‌های رایج فیشینگ است.'],
+ ['گذرواژه، آسان','کدام روش امن‌تر است؟',['رمز بلند و یکتا در مدیر رمز','یک رمز پیچیده برای همه‌جا','افزودن 123 به نام'],'رمز تکراری با یک نشت، همهٔ حساب‌ها را به خطر می‌اندازد.'],
+ ['وب، متوسط','راه اصلی جلوگیری از SQL Injection چیست؟',['کوئری پارامتری','پنهان کردن فرم','Base64 کردن ورودی'],'پارامترها داده را از دستور SQL جدا می‌کنند.'],
+ ['وب، متوسط','برای کاهش خطر XSS چه باید کرد؟',['کدگذاری خروجی متناسب با زمینه','فقط استفاده از HTTPS','کوتاه کردن URL'],'ورودی کاربر نباید به‌عنوان کد اجرا شود؛ CSP هم لایهٔ کمکی است.'],
+ ['رمزنگاری، متوسط','برای ذخیرهٔ رمز کاربران کدام مناسب است؟',['Argon2id با salt','SHA-256 ساده','Base64'],'الگوریتم کند و دارای salt حدس زدن انبوه را دشوار می‌کند.'],
+ ['احراز هویت، آسان','کدام در برابر فیشینگ مقاوم‌تر است؟',['کلید امنیتی FIDO2','کد پیامکی','سؤال امنیتی'],'FIDO2 ورود را به دامنهٔ واقعی سایت گره می‌زند.'],
+ ['پشتیبان‌گیری، آسان','بهترین دفاع برای بازیابی پس از باج‌افزار؟',['پشتیبان آفلاین و آزمایش‌شده','کپی در همان دیسک','تغییر نام فایل‌ها'],'نسخهٔ جدا از شبکه همراه سیستم رمز نمی‌شود.']
+];
+const now = new Date();
+const today = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+const [tag, question, options, why] = bank[today % bank.length];
+const s = store.get('cs-quiz', { last: 0, streak: 0, score: 0, ok: false });
+const stats = () => $('stats').textContent =
+  `امتیاز: ${s.score.toLocaleString('fa')} | روزهای پیاپی: ${(s.last >= today - 1 ? s.streak : 0).toLocaleString('fa')}`;
+const reveal = () => {
+  $('explain').textContent = `${s.ok ? 'درست!' : 'پاسخ درست: ' + options[0] + '.'} ${why}`;
+  document.querySelectorAll('#opts button').forEach(b => b.disabled = true);
+};
+$('q').textContent = `${question} (${tag})`;
+options.map((_, i) => options[(i + today) % options.length]).forEach(text => {
+  const b = Object.assign(document.createElement('button'), { textContent: text });
+  b.onclick = () => {
+    s.streak = s.last === today - 1 ? s.streak + 1 : 1;
+    s.last = today;
+    s.ok = text === options[0];
+    if (s.ok) s.score += 10;
+    store.set('cs-quiz', s); stats(); reveal();
+  };
+  $('opts').append(b);
 });
+stats();
+if (s.last === today) reveal();
 
-/* پیش‌نویس قرارداد */
-var PLANS = { basic: ['پایه','۱۴۹ دلار آمریکا (یک‌بار)','یک ارزیابی آسیب‌پذیری مشخص'], pro: ['رشد','۲۹۹ دلار آمریکا در ماه','ارزیابی ماهانه و پایش مستمر، قابل لغو با اطلاع ۳۰ روزه'], ent: ['کسب‌وکار','۷۹۹ دلار آمریکا در ماه','مشاورهٔ اختصاصی، پشتیبانی پاسخ به حادثه و کمک به انطباق، قابل لغو با اطلاع ۳۰ روزه'] };
-document.getElementById('cGen').addEventListener('click', function(){
-  var pl = PLANS[cPlan.value], a = cA.value.trim() || '[نام ارائه‌دهنده]', b = cB.value.trim() || '[نام مشتری]', sc = cScope.value.trim() || '[دامنه‌ها / سامانه‌ها]';
-  var txt = 'قرارداد ارائهٔ خدمات امنیت سایبری\n\n' +
-  'تاریخ: [تاریخ]\n\n' +
-  'ماده ۱ — طرفین\nارائه‌دهنده: ' + a + '\nمشتری: ' + b + '\n\n' +
-  'ماده ۲ — موضوع و دامنهٔ کار\nبستهٔ «' + pl[0] + '»: ' + pl[2] + '.\nسامانه‌های مشمول: ' + sc + '. هر مورد خارج از این فهرست مشمول قرارداد نیست.\n\n' +
-  'ماده ۳ — مجوز تست\nمشتری تأیید می‌کند مالک یا مجاز به اعطای دسترسی برای سامانه‌های بند ۲ است و به ارائه‌دهنده اجازهٔ ارزیابی امنیتی آن‌ها را می‌دهد. هیچ تستی خارج از این دامنه انجام نمی‌شود.\n\n' +
-  'ماده ۴ — حق‌الزحمه و پرداخت\nمبلغ: ' + pl[1] + '.\nشرایط پرداخت: ' + cPay.value + '.\n\n' +
-  'ماده ۵ — تحویل\nگزارش مکتوب شامل یافته‌ها، سطح ریسک و پیشنهاد اصلاح در مهلت [تعداد] روز کاری پس از پایان ارزیابی تحویل می‌شود.\n\n' +
-  'ماده ۶ — محرمانگی\nطرفین اطلاعات فنی و تجاری یکدیگر را محرمانه نگه می‌دارند و بدون رضایت کتبی افشا نمی‌کنند.\n\n' +
-  'ماده ۷ — محدودیت مسئولیت\nارائه‌دهنده تضمین نمی‌کند که پس از ارزیابی سامانه کاملاً بدون آسیب‌پذیری باشد. سقف مسئولیت ارائه‌دهنده برابر مبلغ دریافتی در [دورهٔ مورد توافق] است. مشتری پیش از تست مسئول تهیهٔ نسخهٔ پشتیبان است.\n\n' +
-  'ماده ۸ — فسخ\nهر یک از طرفین با اطلاع کتبی ۳۰ روزه می‌تواند قرارداد را فسخ کند؛ هزینهٔ خدمات انجام‌شده تا آن تاریخ قابل‌استرداد نیست.\n\n' +
-  'ماده ۹ — قانون حاکم و حل اختلاف\n[قانون و مرجع رسیدگی را با مشاور حقوقی تعیین کنید.]\n\n' +
-  'امضا ارائه‌دهنده: ________      امضا مشتری: ________';
-  var o = document.getElementById('cOut'); o.textContent = txt; o.classList.remove('hidden'); document.getElementById('cCopy').classList.remove('hidden');
+const EMAIL = 'thoughts.of.past777@gmail.com'; // ایمیل دریافت درخواست‌ها را اینجا بنویسید
+$('pw').oninput = () => {
+  const v = $('pw').value;
+  const n = [/[a-z]/,/[A-Z]/,/\d/,/[^a-zA-Z\d]/].filter(r => r.test(v)).length;
+  const weak = v.length < 12 || /password|123456|qwerty/i.test(v) || /^(.)\1+$/.test(v);
+  $('pwout').textContent = !v ? 'منتظر ورودی…' : weak ? 'ضعیف: دست‌کم ۱۲ نویسه و بدون الگوی رایج' : (v.length >= 16 || n >= 3) ? 'خوب (برای هر حساب یکتا باشد)' : 'متوسط: طولانی‌ترش کنید';
+};
+$('ubtn').onclick = () => {
+  const raw = $('url').value.trim();
+  let u;
+  try { u = new URL(raw.includes('://') ? raw : 'https://' + raw); } catch { $('uout').textContent = 'آدرس معتبر نیست.'; return; }
+  const w = [];
+  if (raw.startsWith('http://')) w.push('بدون HTTPS');
+  if (u.username) w.push('وجود @ در آدرس');
+  if (/^[\d.]+$|^\[/.test(u.hostname)) w.push('آی‌پی به‌جای دامنه');
+  if (u.hostname.includes('xn--')) w.push('دامنهٔ با نویسه‌های خاص');
+  if (u.hostname.split('.').length > 4) w.push('زیردامنه‌های زیاد');
+  $('uout').textContent = w.length ? 'نشانه‌های مشکوک: ' + w.join('، ') : 'نشانهٔ ظاهری پیدا نشد؛ این به معنی امن بودن نیست.';
+};
+document.querySelectorAll('form').forEach(f => f.onsubmit = e => {
+  e.preventDefault();
+  const body = [...new FormData(f)].map(([k, v]) => k + ': ' + v).join('\n');
+  const out = f.querySelector('output');
+  if (!EMAIL) { out.value = 'ارسال ایمیل هنوز تنظیم نشده است. متن درخواست:\n' + body; return; }
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(f.dataset.subject)}&body=${encodeURIComponent(body)}`;
+  out.textContent = 'اگر برنامهٔ ایمیل باز نشد: ';
+  const g = document.createElement('a');
+  g.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(f.dataset.subject)}&body=${encodeURIComponent(body)}`;
+  g.target = '_blank'; g.rel = 'noopener'; g.textContent = 'ارسال با Gmail';
+  out.append(g);
 });
-document.getElementById('cCopy').addEventListener('click', function(){
-  var o = document.getElementById('cOut'), btn = this;
-  function done(){ btn.textContent = 'کپی شد ✓'; setTimeout(function(){ btn.textContent = 'کپی متن'; }, 1800); }
-  if(navigator.clipboard){ navigator.clipboard.writeText(o.textContent).then(done, function(){}); }
-  else { var r = document.createRange(); r.selectNodeContents(o); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); done(); }
+$('make').onclick = () => {
+  const v = id => $(id).value || '........';
+  $('contract').value = `پیش‌نویس قرارداد خدمات امنیت سایبری\nارائه‌دهنده: ${v('c1')}\nمشتری: ${v('c2')}\nبسته: ${v('c3')}\nدامنه‌ها: ${v('c4')}\nپرداخت: ${v('c5')}\n۱. تست فقط در دامنهٔ بالا و با مجوز کتبی مشتری انجام می‌شود.\n۲. اطلاعات دو طرف محرمانه می‌ماند.\n۳. ارزیابی امنیتی تضمین نبود آسیب‌پذیری نیست.\n۴. حدود مسئولیت و شرایط فسخ: ........\nامضا و تاریخ:`;
+};
+$('copy').onclick = () => navigator.clipboard.writeText($('contract').value).then(() => $('copy').textContent = 'کپی شد', () => $('copy').textContent = 'کپی نشد');
+
+const bar = () => $('pbar').value = document.querySelectorAll('#list input:checked').length;
+$('list').addEventListener('change', bar); bar();
+$('pw').addEventListener('input', () => {
+  const t = $('pwout').textContent;
+  $('pwbar').value = t.startsWith('ضعیف') ? 1 : t.startsWith('متوسط') ? 2 : t.startsWith('خوب') ? 3 : 0;
 });
-</script>
-</body>
-</html>
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.remove('hide'); io.unobserve(e.target); }
+  }));
+  document.querySelectorAll('.grid>div').forEach(el => { el.classList.add('reveal', 'hide'); io.observe(el); });
+}
+</script></body></html>
