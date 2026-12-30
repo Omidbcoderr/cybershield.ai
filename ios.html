@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سایبرشیلد</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="سایبرشیلد">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEGElEQVR42u3dzVXbQBQGUJGTQrJmSw9sKAhKSApKJZzjNaVkl0VijG1pZt7P/RoA+V19kqWR9fD0/L6JnMs3H4HAIXAIHAKHwCFwCBwCh8AhcIjAIXAIHAKHwCFwCBwCh8AhcIjAIXAIHALH6HycXn0If/PgibezLH48/vKZdMfxZVV0VtIXx01HkJ5E2uHYeVbRSkkjHAeebDYh0gLHoO8g5YlUxjHte2lVJTVxLLlcUY9IKRxBLmGVUVIER8ArmwWIpMcR/IJ3aiJZcaS7CZJRST4cqe+N5SKSCUeZW6ZZiCTAUfg2enAloXE0WV0RlkhEHG1X3ERTEguHhVihiETBgUVAIotxMBFZyTIcWMQnMhsHE4mUzMOBRToinlsROAQOgUPgEDgEDoFD4BA4BA4ROAQOgUPgEDgEDoFD4BA4BA45MC+nNzjkUxmpfcAxvDPy+oBjxtEkqQ84Jp1nvJze0hGBY+oZaC4fcMz+bpLIBxwLvrVm8QHHbBnbtv1+/AkHGYllwDE7iWTAMbU2csmAgww4yICDDDjIgIMMOObPLPhfgeP4mY2eXOGLXWVxzFlW01BGehxzltX0lJEbx4VlNWS0xnF5Zkf56CwjK45rZrbfR3MZKXFcP7M9PsjIh+PWmd3ng4yUOO4Yw2hPVWVMxXHUK0KG+kghY9r7eFKekA7yoTNW4jiQ/OE+ssiY+RqvxBfBJpx/tO2MNTiOhX+Ujyw34ie/IzL9jbf9Plot0YiO43D+e3wkkjH/1bJFFvvc50NnRMQxYicYOrzlMpa8kbrUGtJBI2zYGYtxDNoVSg5ySW1sJVefH+ujbW0sxjFuhzhqohFkrKqNrfBzK/vn2rkzQuAYulvsmW4QGQtrYyv/xNt9M9YZUXCM3jlunXQcGWtrY2vyrOz189YZ4XBM2EWumXooGctrY2v1lP3l2euM//Pw9Pwe5F/5OL3O+UP/3G8LyCJCbWzb9r3hDqEk8h1WguwuPoeO5xySG4fyCPUJaA7Jg6NzeUTbds0hqXD0LI+AW605JBuObuURc3s1hyTE0ac8wm6p5pCcODqUR+Rt1BySFkft8gi+dZpDMuOoWh7xt0tzyKcJtIb0y0xbZKoz8jVHjeNLoq3I1BzZKyQd7m8+Zf9zqebIVSF5j4a5cQQnkv0kqcJX2ZgzKHD6XKE5olVImat2pS6CRZhKpeu5pZpjbYXUu8xfE8dkIlXv/lS+tzJnZoUXFVRujtEVUn6hWou7siOm2GEJY4vmOLZC+iyL77WeY/9cWz1t1as59lRIwyd4m+K4iUjbX4VovUzwmql3/r2Q1s1xuUL8BpUFxucdkKE5zlQIFnCIw4rAIXAIHAKHwCFwCBwChwgcAofAIXAIHAKHwCFwCBwCh8AhAofckD8WWZQEXElG4gAAAABJRU5ErkJggg==">
+<style>
+:root{--bg:#f2f2f7;--box:#fff;--fg:#000;--sub:#6c6c70;--line:#c6c6c8;--accent:#3346d3;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--box:#1c1c1e;--fg:#fff;--sub:#98989f;--line:#38383a;--accent:#8c9bff}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 16px calc(90px + env(safe-area-inset-bottom))}
+main{max-width:34rem;margin:auto}
+h1{font-size:34px;margin:16px 0 8px}
+h2{font-size:13px;color:var(--sub);margin:22px 12px 6px;font-weight:400}
+.group{background:var(--box);border-radius:12px;padding:12px 16px}
+input,textarea{width:100%;font:inherit;background:transparent;color:var(--fg);border:0;border-bottom:.5px solid var(--line);padding:10px 0;outline:0}
+button,.btn{display:block;width:100%;text-align:center;font:600 17px -apple-system,system-ui,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px;margin-top:10px;text-decoration:none}
+@media(prefers-color-scheme:dark){button,.btn{color:#000}}
+button:active,.btn:active{opacity:.6}
+b{display:block}
+p{margin:6px 0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:color-mix(in srgb,var(--box) 80%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;color:var(--sub)!important;margin:0;font-size:12px;border-radius:0}
+nav button span{display:block;font-size:22px}
+nav button.on{color:var(--accent)!important}
+section[hidden]{display:none}
+</style></head><body><main>
+<section id="tools"><h1>ابزارها</h1>
+<h2>قدرت گذرواژه</h2><div class="group"><input type="password" id="pw" placeholder="گذرواژه" autocomplete="off"><p id="pwout">منتظر ورودی…</p></div>
+<h2>بررسی لینک مشکوک</h2><div class="group"><input id="url" dir="ltr" inputmode="url" autocapitalize="off" placeholder="example.com"><button id="ubtn">بررسی کن</button><p id="uout"></p></div>
+<h2>داده‌ها داخل گوشی بررسی می‌شوند و ارسال نمی‌شوند.</h2></section>
+<section id="price" hidden><h1>تعرفه‌ها</h1>
+<h2>پایه</h2><div class="group"><b>$149 / یک‌بار</b><p>اسکن یک دامنه، گزارش ساده و فهرست اصلاحات</p></div>
+<h2>رشد</h2><div class="group"><b>$299 / ماه</b><p>ارزیابی ماهانه تا ۳ دامنه، پایش و آموزش</p></div>
+<h2>کسب‌وکار</h2><div class="group"><b>$799 / ماه</b><p>مشاورهٔ اختصاصی، پاسخ به حادثه و انطباق</p></div>
+<a class="btn" href="toman.html">مشاهده قیمت به تومان</a></section>
+<section id="contact" hidden><h1>مشاوره</h1>
+<form class="group" id="form"><input id="name" placeholder="نام" required><input id="mail" type="email" placeholder="ایمیل" required><textarea id="msg" rows="4" placeholder="توضیحات"></textarea><button>ارسال با ایمیل</button></form>
+<h2>نحوهٔ پرداخت در مشاورهٔ بعد از پیش‌پرداخت یا پس از بررسی‌های لازم اعلام می‌شود.</h2>
+<a class="btn" href="index.html">نسخهٔ کامل وب‌سایت</a></section>
+</main>
+<nav><button data-t="tools" class="on"><span>🛡️</span>ابزارها</button><button data-t="price"><span>🏷️</span>تعرفه‌ها</button><button data-t="contact"><span>✉️</span>مشاوره</button></nav>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==b.dataset.t);
+  scrollTo(0,0);
+});
+$('pw').oninput=()=>{
+  const v=$('pw').value;
+  const n=[/[a-z]/,/[A-Z]/,/\d/,/[^a-zA-Z\d]/].filter(r=>r.test(v)).length;
+  const weak=v.length<12||/password|123456|qwerty/i.test(v)||/^(.)\1+$/.test(v);
+  $('pwout').textContent=!v?'منتظر ورودی…':weak?'ضعیف: دست‌کم ۱۲ نویسه و بدون الگوی رایج':(v.length>=16||n>=3)?'خوب (برای هر حساب یکتا باشد)':'متوسط: طولانی‌ترش کنید';
+};
+$('ubtn').onclick=()=>{
+  const raw=$('url').value.trim();let u;
+  try{u=new URL(raw.includes('://')?raw:'https://'+raw)}catch{$('uout').textContent='آدرس معتبر نیست.';return}
+  const w=[];
+  if(raw.startsWith('http://'))w.push('بدون HTTPS');
+  if(u.username)w.push('وجود @ در آدرس');
+  if(/^[\d.]+$|^\[/.test(u.hostname))w.push('آی‌پی به‌جای دامنه');
+  if(u.hostname.includes('xn--'))w.push('نویسه‌های خاص در دامنه');
+  if(u.hostname.split('.').length>4)w.push('زیردامنه‌های زیاد');
+  $('uout').textContent=w.length?'نشانه‌های مشکوک: '+w.join('، '):'نشانهٔ ظاهری پیدا نشد؛ این به معنی امن بودن نیست.';
+};
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const body='نام: '+$('name').value+'\nایمیل: '+$('mail').value+'\nتوضیحات: '+$('msg').value;
+  location.href='mailto:thoughts.of.past777@gmail.com?subject='+encodeURIComponent('تماس از وب‌اپ')+'&body='+encodeURIComponent(body);
+};
+</script></body></html>
